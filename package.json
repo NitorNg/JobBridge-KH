@@ -1,0 +1,24 @@
+{
+  "name": "cambodia-internship-finder",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "sync": "node --env-file=.env scraper.js",
+    "test-source": "node --env-file=.env scraper.js --test"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.0.0",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "cheerio": "^1.0.0",
+    "node-cron": "^3.0.3"
+  }
+}

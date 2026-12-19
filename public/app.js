@@ -1,0 +1,319 @@
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- English / Khmer text ----------
+const TX = {
+  en: {
+    script: 'Search. Save. Launch.', heroCta: 'Browse internships', hcNew: 'New',
+    lWhat: 'Keyword', lField: 'Field', lLoc: 'Location', lPay: 'Pay',
+    f1t: 'All sites, one search', f1d: 'Jobify, BongThom, CamHR and JobNet together.',
+    f2t: 'Always fresh', f2d: 'Listings refresh every 6 hours.',
+    f3t: 'Apply at the source', f3d: 'Each listing opens the original post.',
+    f4t: 'Save for later', f4d: 'Keep a shortlist with a free account.',
+    latest: 'Latest listings', howTitle: 'How it works', howSub: 'From search to application in four steps.',
+    h1t: 'Search', h1d: 'Type a role, skill or company.', h2t: 'Filter', h2d: 'Pick a field, location and pay.',
+    h3t: 'Save', h3d: 'Tap the heart on the ones you like.', h4t: 'Apply', h4d: 'Open the original post and apply there.',
+    stFresh: 'between updates', bandT: 'Made for students and fresh graduates in Cambodia.',
+    brand: 'Cambodia Jobs', brandSub: '& Internships', footBrand: 'Cambodia Jobs & Internships',
+    navAll: 'All listings', navIntern: 'Internships', navJobs: 'Jobs', navSaved: 'Saved',
+    signup: 'Sign up', login: 'Log in', logout: 'Log out',
+    pill: 'One search across Jobify, BongThom, CamHR and JobNet', k24: 'Search on Khmer24', lnk: 'Search on LinkedIn', title: 'Find your next internship in Cambodia',
+    sub: "Jobs and internships from Cambodia's top job sites in one place, refreshed every 6 hours.",
+    stTotal: 'open listings', stIntern: 'internships', stSources: 'job sites',
+    ph: 'Job title, company or skill', kindAll: 'All types', kindIntern: 'Internships only', kindJob: 'Jobs only',
+    fieldAll: 'All fields', locAll: 'All locations', go: 'Search', allSources: 'All sites',
+    payAll: 'Any pay', payPaid: 'Paid only', payUnpaid: 'Unpaid or not stated', sortNew: 'Newest', sortDeadline: 'Deadline soon',
+    savedOnly: 'Saved only', clear: 'Clear filters',
+    demo: "Demo mode: the server isn't running, so you're seeing sample listings and saves stay in this browser. Run npm start and open http://localhost:3000 for real data and accounts.",
+    found: n => `${n.toLocaleString()} listing${n === 1 ? '' : 's'}`, forQ: q => `for “${q}”`,
+    none: 'No listings match your search', noneTip: 'Try fewer words, check the spelling, or clear the filters.',
+    more: 'Show more', intern: 'Internship', job: 'Job', paid: 'Paid', view: 'View on', save: 'Save', saved: 'Saved',
+    daysLeft: n => n === 0 ? 'Closes today' : `${n} day${n === 1 ? '' : 's'} left`, closed: 'Closed', gone: 'No longer listed',
+    today: 'Posted today', ago: n => n === 1 ? 'Posted yesterday' : `Posted ${n} days ago`,
+    foot: 'Listings come from Jobify, BongThom, CamHR and JobNet, with links to Khmer24 and LinkedIn search. "View" opens the original posting on that site, where you apply.',
+    privacy: 'We store only your name, email and saved listings.', delete: 'Delete my account',
+    phName: 'Your name', phEmail: 'Email', phPass: 'Password (8+ characters)',
+    dlgNote: 'We store only your name and email. Passwords are hashed and never readable.', cancel: 'Cancel',
+    logTitle: 'Log in', regTitle: 'Create account', regSubmit: 'Sign up', haveAcc: 'I have an account', createAcc: 'Create account',
+    delTitle: 'Delete your account?', delNote: 'This permanently deletes your account and saved list. Enter your password to confirm.',
+    welcome: n => `Welcome, ${n}`, deleted: 'Account deleted', loginToSave: 'Log in to save listings',
+    needServer: 'Accounts need the server: run npm start and open http://localhost:3000'
+  },
+  km: {
+    script: 'ស្វែងរក។ រក្សាទុក។ ចាប់ផ្តើម។', heroCta: 'មើលកម្មសិក្សា', hcNew: 'ថ្មី',
+    lWhat: 'ពាក្យគន្លឹះ', lField: 'ផ្នែក', lLoc: 'ទីតាំង', lPay: 'ប្រាក់ខែ',
+    f1t: 'គេហទំព័រទាំងអស់ ស្វែងរកតែម្តង', f1d: 'Jobify, BongThom, CamHR និង JobNet នៅកន្លែងតែមួយ។',
+    f2t: 'ថ្មីជានិច្ច', f2d: 'ធ្វើបច្ចុប្បន្នភាពរៀងរាល់ ៦ ម៉ោង។',
+    f3t: 'ដាក់ពាក្យនៅគេហទំព័រដើម', f3d: 'ការប្រកាសនីមួយៗបើកទៅការប្រកាសដើម។',
+    f4t: 'រក្សាទុកសម្រាប់ពេលក្រោយ', f4d: 'រក្សាបញ្ជីខ្លីដោយគណនីឥតគិតថ្លៃ។',
+    latest: 'ការប្រកាសថ្មីៗ', howTitle: 'របៀបប្រើប្រាស់', howSub: 'ពីការស្វែងរក ដល់ការដាក់ពាក្យ ក្នុងបួនជំហាន។',
+    h1t: 'ស្វែងរក', h1d: 'វាយមុខតំណែង ជំនាញ ឬក្រុមហ៊ុន។', h2t: 'តម្រង', h2d: 'ជ្រើសរើសផ្នែក ទីតាំង និងប្រាក់ខែ។',
+    h3t: 'រក្សាទុក', h3d: 'ចុចរូបបេះដូងលើការប្រកាសដែលអ្នកចូលចិត្ត។', h4t: 'ដាក់ពាក្យ', h4d: 'បើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។',
+    stFresh: 'រវាងការធ្វើបច្ចុប្បន្នភាព', bandT: 'បង្កើតឡើងសម្រាប់និស្សិត និងអ្នកទើបបញ្ចប់ការសិក្សានៅកម្ពុជា។',
+    brand: 'ការងារកម្ពុជា', brandSub: 'និងកម្មសិក្សា', footBrand: 'ការងារ និងកម្មសិក្សាកម្ពុជា',
+    navAll: 'ទាំងអស់', navIntern: 'កម្មសិក្សា', navJobs: 'ការងារ', navSaved: 'បានរក្សាទុក',
+    signup: 'ចុះឈ្មោះ', login: 'ចូលគណនី', logout: 'ចាកចេញ',
+    pill: 'ស្វែងរកតែម្តង ពី Jobify, BongThom, CamHR និង JobNet', k24: 'ស្វែងរកនៅ Khmer24', lnk: 'ស្វែងរកនៅ LinkedIn', title: 'ស្វែងរកកម្មសិក្សាបន្ទាប់របស់អ្នក នៅកម្ពុជា',
+    sub: 'ការងារ និងកម្មសិក្សាពីគេហទំព័រការងារល្បីៗនៅកម្ពុជា នៅកន្លែងតែមួយ ធ្វើបច្ចុប្បន្នភាពរៀងរាល់ ៦ ម៉ោង។',
+    stTotal: 'ការប្រកាសកំពុងបើក', stIntern: 'កម្មសិក្សា', stSources: 'គេហទំព័រការងារ',
+    ph: 'មុខតំណែង ក្រុមហ៊ុន ឬជំនាញ', kindAll: 'គ្រប់ប្រភេទ', kindIntern: 'តែកម្មសិក្សា', kindJob: 'តែការងារ',
+    fieldAll: 'គ្រប់ផ្នែក', locAll: 'គ្រប់ទីតាំង', go: 'ស្វែងរក', allSources: 'គ្រប់គេហទំព័រ',
+    payAll: 'គ្រប់ប្រាក់ខែ', payPaid: 'តែមានប្រាក់ខែ', payUnpaid: 'គ្មាន ឬមិនបញ្ជាក់ប្រាក់ខែ', sortNew: 'ថ្មីបំផុត', sortDeadline: 'ជិតផុតកំណត់',
+    savedOnly: 'តែដែលបានរក្សាទុក', clear: 'សម្អាតតម្រង',
+    demo: 'របៀបសាកល្បង៖ ម៉ាស៊ីនមេមិនទាន់ដំណើរការ ដូច្នេះអ្នកកំពុងមើលទិន្នន័យគំរូ។ សូមដំណើរការ npm start ហើយបើក http://localhost:3000',
+    found: n => `${n.toLocaleString()} ការប្រកាស`, forQ: q => `សម្រាប់ “${q}”`,
+    none: 'រកមិនឃើញការប្រកាសដែលត្រូវនឹងការស្វែងរករបស់អ្នកទេ', noneTip: 'សាកល្បងប្រើពាក្យតិចជាងនេះ ពិនិត្យអក្ខរាវិរុទ្ធ ឬសម្អាតតម្រង។',
+    more: 'បង្ហាញបន្ថែម', intern: 'កម្មសិក្សា', job: 'ការងារ', paid: 'មានប្រាក់ខែ', view: 'មើលនៅ', save: 'រក្សាទុក', saved: 'បានរក្សាទុក',
+    daysLeft: n => n === 0 ? 'ផុតកំណត់ថ្ងៃនេះ' : `នៅសល់ ${n} ថ្ងៃ`, closed: 'ផុតកំណត់', gone: 'លែងមានក្នុងបញ្ជី',
+    today: 'ប្រកាសថ្ងៃនេះ', ago: n => n === 1 ? 'ប្រកាសម្សិលមិញ' : `ប្រកាស ${n} ថ្ងៃមុន`,
+    foot: 'ការប្រកាសទាំងនេះមកពី Jobify, BongThom, CamHR និង JobNet ព្រមទាំងតំណទៅការស្វែងរកនៅ Khmer24 និង LinkedIn។ ចុច “មើលនៅ” ដើម្បីបើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។',
+    privacy: 'យើងរក្សាទុកតែឈ្មោះ អ៊ីមែល និងការប្រកាសដែលអ្នកបានរក្សាទុកប៉ុណ្ណោះ។', delete: 'លុបគណនីរបស់ខ្ញុំ',
+    phName: 'ឈ្មោះរបស់អ្នក', phEmail: 'អ៊ីមែល', phPass: 'ពាក្យសម្ងាត់ (៨ តួអក្សរឡើងទៅ)',
+    dlgNote: 'យើងរក្សាទុកតែឈ្មោះ និងអ៊ីមែល។ ពាក្យសម្ងាត់ត្រូវបានការពារ ហើយគ្មាននរណាអានបានទេ។', cancel: 'បោះបង់',
+    logTitle: 'ចូលគណនី', regTitle: 'បង្កើតគណនី', regSubmit: 'ចុះឈ្មោះ', haveAcc: 'ខ្ញុំមានគណនីហើយ', createAcc: 'បង្កើតគណនី',
+    delTitle: 'លុបគណនីរបស់អ្នក?', delNote: 'វានឹងលុបគណនី និងបញ្ជីដែលបានរក្សាទុករបស់អ្នកជាអចិន្ត្រៃយ៍។ សូមបញ្ចូលពាក្យសម្ងាត់ដើម្បីបញ្ជាក់។',
+    welcome: n => `សូមស្វាគមន៍ ${n}`, deleted: 'បានលុបគណនី', loginToSave: 'សូមចូលគណនីដើម្បីរក្សាទុក',
+    needServer: 'គណនីត្រូវការម៉ាស៊ីនមេ៖ សូមដំណើរការ npm start ហើយបើក http://localhost:3000'
+  }
+};
+let lang = 'en';
+try { if (localStorage.getItem('lang') === 'km') lang = 'km'; } catch {}
+const t = k => TX[lang][k] ?? TX.en[k];
+
+// ---------- sample data, used only when the server isn't running (e.g. VS Code Live Server) ----------
+const DEMO = [
+  ['Software Engineering Intern', 'Telecommunications', 'IT', 'Phnom Penh', 1, 'Jobify', 'IT · $150-$200 · Level: Intern · Skills: React, Node.js', 'internship', 12, 0],
+  ['Digital Marketing Intern', 'Wing Bank', 'Marketing', 'Phnom Penh', 1, 'BongThom', 'Plan social campaigns and track analytics. Salary: $200', 'internship', 9, 1],
+  ['Graphic Design Intern', 'Angkor Creative Studio', 'Design', 'Siem Reap', 0, 'CamHR', 'Create posters and visuals for tourism clients.', 'internship', 16, 1],
+  ['Data Analyst Intern', 'Banking', 'IT', 'Phnom Penh', 1, 'Jobify', 'Data · $200 · Level: Intern · Skills: SQL, Power BI', 'internship', 5, 2],
+  ['Accounting Intern', 'Audit firm', 'Finance', 'Phnom Penh', 1, 'BongThom', 'Assist the audit team with reconciliations. Salary: $150', 'internship', 21, 3],
+  ['Junior Web Developer', 'Information Technology', 'IT', 'Phnom Penh', 1, 'Jobify', 'IT · $400-$600 · Level: Junior · Skills: PHP, Laravel', 'job', 25, 1],
+  ['Sales Executive', 'Retail', 'Marketing', 'Battambang', 1, 'CamHR', 'Full-time · 1 year experience · $300+', 'job', 18, 4],
+  ['Content Writer Intern', 'Media company', 'Media', 'Phnom Penh', 0, 'CamHR', 'Write short articles in English and Khmer.', 'internship', 3, 5]
+].map(([title, company, field, location, paid, source, description, kind, days, age], i) => ({
+  id: i + 1, title, company, field, location, paid, source, description, kind, active: 1,
+  deadline: new Date(Date.now() + days * 864e5).toISOString().slice(0, 10),
+  posted_at: new Date(Date.now() - age * 864e5).toISOString().slice(0, 19).replace('T', ' '),
+  url: { Jobify: 'https://jobify.works/', Khmer24: 'https://www.khmer24.com/en/jobs', BongThom: 'https://www.bongthom.com/', CamHR: 'https://www.camhr.com/' }[source]
+}));
+
+let me = null, mode = 'login', demo = false, timer, seq = 0, page = 0, rows = [], total = 0, filters = null;
+let localSaved = new Set(); try { localSaved = new Set(JSON.parse(localStorage.getItem('saved') || '[]')); } catch {}
+
+async function api(url, method = 'GET', body) {
+  let r;
+  try { r = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }); }
+  catch { throw Object.assign(new Error('Server not reachable'), { status: 0 }); }
+  if (!(r.headers.get('content-type') || '').includes('json')) throw Object.assign(new Error('Server not reachable'), { status: 0 });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || 'Something went wrong'), { status: r.status });
+  return j;
+}
+function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+
+// ---------- language ----------
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('km', lang === 'km');
+  document.querySelectorAll('[data-t]').forEach(el => { const v = TX[lang][el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
+  document.querySelectorAll('.langsw button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  renderUser(); renderChips(); render(); renderHero();
+}
+document.querySelector('.langsw').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.lang === lang) return;
+  lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch {}
+  applyLang();
+};
+
+// ---------- user ----------
+function renderUser() {
+  $('who').textContent = me ? me.name : '';
+  $('authBtn').textContent = me ? t('logout') : t('login');
+  $('regBtn').hidden = !!me;
+  $('delAcc').hidden = !me;
+}
+
+// ---------- search ----------
+const FILTER_IDS = ['q', 'kind', 'field', 'loc', 'source', 'pay', 'sort'];
+let source = '';
+const val = id => id === 'source' ? source : $(id).value.trim();
+const words = s => s.toLowerCase().split(/\s+/).filter(Boolean);
+
+function demoQuery(pg) {
+  const w = words(val('q'));
+  let r = DEMO.filter(x => {
+    const hay = [x.title, x.company, x.field, x.location, x.source, x.description].join(' ').toLowerCase();
+    return w.every(word => hay.includes(word)) &&
+      (!val('kind') || x.kind === val('kind')) && (!val('field') || x.field === val('field')) && (!val('loc') || x.location === val('loc')) &&
+      (!source || x.source === source) && (!val('pay') || x.paid === (val('pay') === 'paid' ? 1 : 0)) &&
+      (!$('onlySaved').checked || localSaved.has(x.id));
+  });
+  if (val('sort') === 'deadline') r.sort((a, b) => a.deadline.localeCompare(b.deadline));
+  else r.sort((a, b) => (a.kind === 'internship' ? 0 : 1) - (b.kind === 'internship' ? 0 : 1) || b.posted_at.localeCompare(a.posted_at));
+  return { total: r.length, rows: r.slice(pg * 24, pg * 24 + 24).map(x => ({ ...x, saved: localSaved.has(x.id) })) };
+}
+
+async function load(reset = true) {
+  const my = ++seq;
+  if (reset) { page = 0; if (!rows.length) $('list').innerHTML = '<div class="skel"></div>'.repeat(6); }
+  let data;
+  if (demo) data = demoQuery(page);
+  else {
+    const p = new URLSearchParams();
+    FILTER_IDS.forEach(id => val(id) && p.set(id, val(id)));
+    if ($('onlySaved').checked) p.set('saved', '1');
+    p.set('page', page);
+    try { data = await api('/api/internships?' + p); }
+    catch (e) { if (e.status === 0) return startDemo(); toast(e.message); return; }
+  }
+  if (my !== seq) return;               // a newer search has started: ignore this older answer
+  rows = reset ? data.rows : rows.concat(data.rows);
+  total = data.total;
+  render();
+}
+
+function daysUntil(d) { const ms = Date.parse(d + 'T23:59:59'); return isNaN(ms) ? null : Math.floor((ms - Date.now()) / 864e5); }
+function daysSince(s) { const ms = Date.parse(String(s).replace(' ', 'T') + 'Z'); return isNaN(ms) ? null : Math.max(0, Math.floor((Date.now() - ms) / 864e5)); }
+const srcClass = s => 's-' + String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+
+function card(x) {
+  const href = demo ? x.url : '/go/' + (+x.id);
+  const left = x.deadline ? daysUntil(x.deadline) : null, age = x.posted_at ? daysSince(x.posted_at) : null;
+  const deadline = left == null ? '' : left < 0 ? `<span class="tag gone">${t('closed')}</span>`
+    : `<span class="tag ${left <= 7 ? 'soon' : ''}"><svg><use href="#i-clock"/></svg>${t('daysLeft')(left)}</span>`;
+  return `<article class="job">
+    <div class="jtop"><span class="src ${srcClass(x.source)}">${esc(x.source)}</span>
+      <span class="kind ${x.kind === 'internship' ? 'k-intern' : ''}">${x.kind === 'internship' ? t('intern') : t('job')}</span>
+      <button class="save ${x.saved ? 'saved' : ''}" data-s="${+x.id}" aria-pressed="${x.saved ? 'true' : 'false'}" title="${x.saved ? t('saved') : t('save')}" aria-label="${x.saved ? t('saved') : t('save')}"><svg><use href="#i-heart"/></svg></button></div>
+    <h3>${esc(x.title)}</h3>
+    <div class="meta"><span><svg><use href="#i-building"/></svg>${esc(x.company)}</span><span><svg><use href="#i-pin"/></svg>${esc(x.location)}</span></div>
+    ${x.description ? `<p class="desc">${esc(x.description)}</p>` : ''}
+    <div class="tags"><span class="tag">${esc(x.field)}</span>${x.paid ? `<span class="tag paid">${t('paid')}</span>` : ''}${deadline}${x.active === 0 ? `<span class="tag gone">${t('gone')}</span>` : ''}</div>
+    <div class="jfoot"><span class="posted">${age == null ? '' : age === 0 ? t('today') : t('ago')(age)}</span>
+      <a class="btn solid view" href="${esc(href)}" target="_blank" rel="noopener">${t('view')} ${esc(x.source)}<svg><use href="#i-out"/></svg></a></div>
+  </article>`;
+}
+
+function render() {
+  if (!filters) return;
+  const q = val('q');
+  $('count').textContent = t('found')(total);
+  $('countSub').textContent = q ? t('forQ')(q) : '';
+  $('k24').href = 'https://www.khmer24.com/en/jobs' + (q ? '?q=' + encodeURIComponent(q) : '');
+  $('lnk').href = 'https://www.linkedin.com/jobs/search/?location=Cambodia' + (q ? '&keywords=' + encodeURIComponent(q) : '');
+  $('list').innerHTML = rows.length ? rows.map(card).join('')
+    : `<div class="empty"><b>${t('none')}</b>${t('noneTip')}</div>`;
+  $('more').hidden = rows.length >= total;
+  // keep the top navigation in step with the filters
+  document.querySelectorAll('.nl[data-kind]').forEach(b => b.classList.toggle('on', !$('onlySaved').checked && b.dataset.kind === val('kind')));
+  $('navSaved').classList.toggle('on', $('onlySaved').checked);
+}
+
+function renderChips() {
+  if (!filters) return;
+  const all = filters.sources.reduce((a, s) => a + s.n, 0);
+  $('chips').innerHTML = [{ v: '', n: all, label: t('allSources') }, ...filters.sources.map(s => ({ v: s.v, n: s.n, label: s.v }))]
+    .map(c => `<button type="button" class="chip ${c.v === source ? 'on' : ''}" data-src="${esc(c.v)}" aria-pressed="${c.v === source}">${esc(c.label)}<i>${c.n}</i></button>`).join('');
+}
+$('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; source = b.dataset.src; renderChips(); load(); };
+
+let heroRows = [];
+function renderHero() {
+  $('hcards').innerHTML = heroRows.slice(0, 2).map(x => `<div class="hc"><span class="live">${t('hcNew')} · ${esc(x.source)}</span>
+    <h4>${esc(x.title)}</h4><p>${esc(x.company)} · ${esc(x.location)}</p></div>`).join('');
+}
+
+// ---------- events ----------
+// the top bar is see-through over the sky, and turns white once you scroll
+const onScroll = () => $('nav').classList.toggle('solid', window.scrollY > 24);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('heroCta').onclick = e => {
+  e.preventDefault();
+  $('kind').value = 'internship'; $('onlySaved').checked = false; load();
+  $('results').scrollIntoView({ behavior: 'smooth' });
+};
+$('sform').onsubmit = e => { e.preventDefault(); clearTimeout(timer); load(); };
+$('q').oninput = () => { clearTimeout(timer); timer = setTimeout(load, 300); };   // search as you type
+['kind', 'field', 'loc', 'pay', 'sort'].forEach(id => $(id).onchange = () => load());
+$('onlySaved').onchange = () => { if ($('onlySaved').checked && !demo && !me) { $('onlySaved').checked = false; toast(t('loginToSave')); return openAuth('login'); } load(); };
+$('clear').onclick = () => { ['q', 'kind', 'field', 'loc', 'pay'].forEach(id => $(id).value = ''); $('sort').value = 'new'; $('onlySaved').checked = false; source = ''; renderChips(); load(); };
+$('more').onclick = () => { page++; load(false); };
+document.querySelectorAll('.nl[data-kind]').forEach(b => b.onclick = () => { $('kind').value = b.dataset.kind; $('onlySaved').checked = false; load(); });
+$('navSaved').onclick = () => { $('onlySaved').checked = true; $('onlySaved').onchange(); };
+
+$('list').onclick = async e => {
+  const b = e.target.closest('.save'); if (!b) return;
+  const id = +b.dataset.s, row = rows.find(r => r.id === id), isSaved = !!row?.saved;
+  if (demo) {
+    isSaved ? localSaved.delete(id) : localSaved.add(id);
+    try { localStorage.setItem('saved', JSON.stringify([...localSaved])); } catch {}
+  } else {
+    if (!me) { toast(t('loginToSave')); return openAuth('login'); }
+    try { await api('/api/saved/' + id, isSaved ? 'DELETE' : 'POST'); }
+    catch (er) { if (er.status === 401) { me = null; renderUser(); openAuth('login'); } else toast(er.message); return; }
+  }
+  if (row) row.saved = isSaved ? 0 : 1;
+  if (isSaved && $('onlySaved').checked) { rows = rows.filter(r => r.id !== id); total--; }
+  render();
+};
+
+// ---------- accounts ----------
+function openAuth(m) {
+  if (demo) return toast(t('needServer'));
+  mode = m; const reg = m === 'register';
+  $('dTitle').textContent = reg ? t('regTitle') : t('logTitle');
+  $('fName').hidden = !reg; $('fName').required = reg;
+  $('fSubmit').textContent = reg ? t('regSubmit') : t('login');
+  $('fSwitch').textContent = reg ? t('haveAcc') : t('createAcc');
+  $('fPass').autocomplete = reg ? 'new-password' : 'current-password';
+  $('fErr').textContent = ''; $('dlg').showModal();
+}
+$('authBtn').onclick = async () => { if (me) { await api('/api/logout', 'POST').catch(() => {}); me = null; renderUser(); $('onlySaved').checked = false; load(); } else openAuth('login'); };
+$('regBtn').onclick = () => openAuth('register');
+$('fSwitch').onclick = () => openAuth(mode === 'login' ? 'register' : 'login');
+$('fClose').onclick = () => $('dlg').close();
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const body = { email: $('fEmail').value, password: $('fPass').value };
+    if (mode === 'register') body.name = $('fName').value;
+    await api('/api/' + mode, 'POST', body);
+    me = await api('/api/me'); $('fPass').value = ''; $('dlg').close(); renderUser(); load(); toast(t('welcome')(me.name));
+  } catch (er) { $('fErr').textContent = er.message; }
+};
+$('delAcc').onclick = () => { $('delPass').value = ''; $('delErr').textContent = ''; $('delDlg').showModal(); };
+$('delClose').onclick = () => $('delDlg').close();
+$('delForm').onsubmit = async e => {
+  e.preventDefault();
+  try { await api('/api/me', 'DELETE', { password: $('delPass').value }); $('delDlg').close(); me = null; renderUser(); load(); toast(t('deleted')); }
+  catch (er) { $('delErr').textContent = er.message; }
+};
+
+// ---------- start ----------
+function fillSelect(id, vals) { const s = $(id), keep = s.value; while (s.options.length > 1) s.remove(1); vals.forEach(v => s.add(new Option(v, v))); s.value = vals.includes(keep) ? keep : ''; }
+function showFilters(f) {
+  filters = f;
+  fillSelect('field', f.fields); fillSelect('loc', f.locations);
+  $('sTotal').textContent = f.total.toLocaleString(); $('sIntern').textContent = f.internships.toLocaleString(); $('sSources').textContent = f.sources.length;
+  renderChips();
+}
+function startDemo() {
+  demo = true; $('banner').hidden = false;
+  const u = k => [...new Set(DEMO.map(x => x[k]))].sort();
+  const sources = u('source').map(v => ({ v, n: DEMO.filter(x => x.source === v).length }));
+  showFilters({ fields: u('field'), locations: u('location'), sources, total: DEMO.length, internships: DEMO.filter(x => x.kind === 'internship').length });
+  heroRows = DEMO.filter(x => x.kind === 'internship'); renderHero();
+  renderUser(); load();
+}
+async function init() {
+  applyLang();
+  try {
+    showFilters(await api('/api/filters'));
+    me = await api('/api/me').catch(() => null);
+  } catch { return startDemo(); }
+  renderUser(); load();
+  api('/api/internships?kind=internship').then(d => d.rows.length ? d : api('/api/internships'))
+    .then(d => { heroRows = d.rows; renderHero(); }).catch(() => {});
+}
+init();

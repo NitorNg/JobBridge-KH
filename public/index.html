@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambodia Jobs &amp; Internships</title>
+<link rel="icon" href="img/plane.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9-9.6C2 6.9 4.2 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 2.8 0 5 2.4 4 5.9-1.5 5-9 9.6-9 9.6Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 10.2l7 2.8m11.7-10.5-4.2 18.3-7.5-7.8m11.7-10.5L9.8 13"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 21v-5h-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21Z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+  <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="brand" href="/">
+      <span class="mark"><svg><use href="#i-plane"/></svg></span>
+      <span class="bname"><b data-t="brand">Cambodia Jobs</b><small data-t="brandSub">&amp; Internships</small></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <button class="nl on" data-kind="" data-t="navAll">All listings</button>
+      <button class="nl" data-kind="internship" data-t="navIntern">Internships</button>
+      <button class="nl" data-kind="job" data-t="navJobs">Jobs</button>
+      <button class="nl" id="navSaved" data-t="navSaved">Saved</button>
+    </nav>
+    <div class="right">
+      <div class="langsw" role="group" aria-label="Language">
+        <button data-lang="km">ខ្មែរ</button><button data-lang="en" class="on">EN</button>
+      </div>
+      <span id="who" class="who"></span>
+      <button id="regBtn" class="btn ghost" data-t="signup">Sign up</button>
+      <button id="authBtn" class="btn solid" data-t="login">Log in</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap heroin">
+    <div class="htext">
+      <span class="pill" data-t="pill">One search across Jobify, BongThom, CamHR and JobNet</span>
+      <h1 data-t="title">Find your next internship in Cambodia</h1>
+      <p class="script" data-t="script">Search. Save. Launch.</p>
+      <p class="lead" data-t="sub">Jobs and internships from Cambodia's top job sites in one place, refreshed every 6 hours.</p>
+      <a class="btn paper" id="heroCta" href="#results"><span data-t="heroCta">Browse internships</span><svg><use href="#i-plane"/></svg></a>
+    </div>
+    <div class="hart" aria-hidden="true">
+      <img class="art" src="img/hero-art.svg" alt="" width="600" height="470">
+      <div class="hcards" id="hcards"></div>
+    </div>
+  </div>
+  <img class="hills" src="img/hills.svg" alt="" aria-hidden="true">
+</section>
+
+<main class="wrap">
+  <section class="search" aria-label="Search">
+    <div class="tabs" role="group" aria-label="Type">
+      <button type="button" class="nl tab on" data-kind=""><svg><use href="#i-grid"/></svg><span data-t="navAll">All listings</span></button>
+      <button type="button" class="nl tab" data-kind="internship"><svg><use href="#i-cap"/></svg><span data-t="navIntern">Internships</span></button>
+      <button type="button" class="nl tab" data-kind="job"><svg><use href="#i-case"/></svg><span data-t="navJobs">Jobs</span></button>
+    </div>
+    <form class="srow" id="sform" role="search" autocomplete="off">
+      <label class="fld fq"><span class="flab" data-t="lWhat">Keyword</span>
+        <span class="qbox"><svg><use href="#i-search"/></svg><input type="search" id="q" name="jobsearch" data-tp="ph" placeholder="Job title, company or skill" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></span></label>
+      <label class="fld"><span class="flab" data-t="lField">Field</span>
+        <select id="field"><option value="" data-t="fieldAll">All fields</option></select></label>
+      <label class="fld"><span class="flab" data-t="lLoc">Location</span>
+        <select id="loc"><option value="" data-t="locAll">All locations</option></select></label>
+      <label class="fld"><span class="flab" data-t="lPay">Pay</span>
+        <select id="pay"><option value="" data-t="payAll">Any pay</option><option value="paid" data-t="payPaid">Paid only</option><option value="unpaid" data-t="payUnpaid">Unpaid</option></select></label>
+      <select id="kind" class="vh" tabindex="-1" aria-hidden="true"><option value="" data-t="kindAll">All types</option><option value="internship" data-t="kindIntern">Internships only</option><option value="job" data-t="kindJob">Jobs only</option></select>
+      <button class="btn solid go" id="go" type="submit"><svg><use href="#i-search"/></svg><span data-t="go">Search</span></button>
+    </form>
+  </section>
+
+  <section class="perks" aria-label="Why use it">
+    <div class="perk"><span class="tile"><svg><use href="#i-layers"/></svg></span><div><b data-t="f1t">All sites, one search</b><p data-t="f1d">Jobify, BongThom, CamHR and JobNet together.</p></div></div>
+    <div class="perk"><span class="tile"><svg><use href="#i-refresh"/></svg></span><div><b data-t="f2t">Always fresh</b><p data-t="f2d">Listings refresh every 6 hours.</p></div></div>
+    <div class="perk"><span class="tile"><svg><use href="#i-shield"/></svg></span><div><b data-t="f3t">Apply at the source</b><p data-t="f3d">Each listing opens the original post.</p></div></div>
+    <div class="perk"><span class="tile"><svg><use href="#i-bookmark"/></svg></span><div><b data-t="f4t">Save for later</b><p data-t="f4d">Keep a shortlist with a free account.</p></div></div>
+  </section>
+
+  <div class="banner" id="banner" hidden data-t="demo">Demo mode: the server isn't running, so you're seeing sample listings and saves stay in this browser. Run npm start and open http://localhost:3000 for real data and accounts.</div>
+
+  <section class="listings" aria-label="Listings">
+    <div class="bar" id="results">
+      <div class="btitle"><span class="eyebrow" data-t="latest">Latest listings</span><h2 id="count"></h2><span id="countSub" class="muted"></span></div>
+      <span class="outs"><a id="lnk" class="outlink" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?location=Cambodia"><span data-t="lnk">Search on LinkedIn</span><svg><use href="#i-out"/></svg></a><a id="k24" class="outlink" target="_blank" rel="noopener" href="https://www.khmer24.com/en/jobs"><span data-t="k24">Search on Khmer24</span><svg><use href="#i-out"/></svg></a></span>
+    </div>
+    <div class="frow">
+      <div class="chips" id="chips" role="group" aria-label="Source"></div>
+      <div class="opts">
+        <select id="sort" aria-label="Sort"><option value="new" data-t="sortNew">Newest</option><option value="deadline" data-t="sortDeadline">Deadline soon</option></select>
+        <label class="tog"><input type="checkbox" id="onlySaved"><span data-t="savedOnly">Saved only</span></label>
+        <button class="link clear-wrap" id="clear" type="button" data-t="clear">Clear filters</button>
+      </div>
+    </div>
+    <div id="list" class="grid" aria-live="polite"></div>
+    <div class="more"><button id="more" class="btn ghost" hidden data-t="more">Show more</button></div>
+  </section>
+
+  <section class="how" aria-labelledby="howTitle">
+    <h2 id="howTitle" data-t="howTitle">How it works</h2>
+    <p class="muted" data-t="howSub">From search to application in four steps.</p>
+    <ol class="steps">
+      <li><span class="tile big"><svg><use href="#i-search"/></svg></span><div><b><span class="n">1.</span> <span data-t="h1t">Search</span></b><p data-t="h1d">Type a role, skill or company.</p></div></li>
+      <li><span class="tile big"><svg><use href="#i-filter"/></svg></span><div><b><span class="n">2.</span> <span data-t="h2t">Filter</span></b><p data-t="h2d">Pick a field, location and pay.</p></div></li>
+      <li><span class="tile big"><svg><use href="#i-heart"/></svg></span><div><b><span class="n">3.</span> <span data-t="h3t">Save</span></b><p data-t="h3d">Tap the heart on the ones you like.</p></div></li>
+      <li><span class="tile big"><svg><use href="#i-plane"/></svg></span><div><b><span class="n">4.</span> <span data-t="h4t">Apply</span></b><p data-t="h4d">Open the original post and apply there.</p></div></li>
+    </ol>
+  </section>
+</main>
+
+<section class="band" aria-label="In numbers">
+  <div class="wrap bandin">
+    <div class="nums">
+      <div><svg><use href="#i-case"/></svg><b id="sTotal">–</b><span data-t="stTotal">open listings</span></div>
+      <div><svg><use href="#i-cap"/></svg><b id="sIntern">–</b><span data-t="stIntern">internships</span></div>
+      <div><svg><use href="#i-layers"/></svg><b id="sSources">–</b><span data-t="stSources">job sites</span></div>
+      <div><svg><use href="#i-refresh"/></svg><b>6h</b><span data-t="stFresh">between updates</span></div>
+    </div>
+    <div class="bandtext"><p data-t="bandT">Made for students and fresh graduates in Cambodia.</p><img src="img/plane.svg" alt="" aria-hidden="true" width="260" height="200"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap footin">
+    <div><b class="fbrand"><span class="mark sm"><svg><use href="#i-plane"/></svg></span><span data-t="footBrand">Cambodia Jobs &amp; Internships</span></b><p class="muted" data-t="foot">Listings come from Jobify, BongThom, CamHR and JobNet. "View" opens the original posting on that site, where you apply.</p></div>
+    <div class="muted small"><span data-t="privacy">We store only your name, email and saved listings.</span> <button class="link" id="delAcc" hidden data-t="delete">Delete my account</button></div>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h2 id="dTitle">Log in</h2>
+    <input id="fName" data-tp="phName" placeholder="Your name" maxlength="60" autocomplete="name">
+    <input id="fEmail" type="email" data-tp="phEmail" placeholder="Email" required autocomplete="email">
+    <input id="fPass" type="password" data-tp="phPass" placeholder="Password (8+ characters)" required minlength="8" autocomplete="current-password">
+    <p class="small muted" data-t="dlgNote">We store only your name and email. Passwords are hashed and never readable.</p>
+    <p id="fErr" class="err"></p>
+    <button type="submit" class="btn solid" id="fSubmit">Log in</button>
+    <div class="row"><button type="button" id="fSwitch" class="link">Create account</button><button type="button" id="fClose" class="link" data-t="cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="delDlg">
+  <form id="delForm" method="dialog">
+    <h2 data-t="delTitle">Delete your account?</h2>
+    <p class="small muted" data-t="delNote">This permanently deletes your account and saved list. Enter your password to confirm.</p>
+    <input id="delPass" type="password" required autocomplete="current-password" data-tp="phPass" placeholder="Password">
+    <p id="delErr" class="err"></p>
+    <button type="submit" class="btn danger" data-t="delete">Delete my account</button>
+    <div class="row"><button type="button" id="delClose" class="link" data-t="cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
