@@ -115,6 +115,18 @@ select{appearance:none;min-height:50px;border:1.5px solid var(--line);border-rad
 select:hover{border-color:#bccbe0}
 select:focus{border-color:var(--blue);outline:0;background-color:#fff}
 .go{min-height:50px;padding:0 28px}
+.xbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.xbtn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);font-size:14px;font-weight:700;transition:border-color .15s,background .15s,color .15s}
+.xbtn svg{width:15px;height:15px;color:var(--blue)}
+.xbtn:hover,.xbtn[aria-expanded="true"],.xbtn.has{border-color:var(--blue);background:var(--sky);color:var(--blue)}
+.xcount{font-style:normal;font-size:12px;font-weight:800;background:var(--blue);color:#fff;border-radius:999px;padding:1px 7px;line-height:1.4}
+.af-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.af-pill{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--sky2);background:var(--sky);color:var(--blue);font-size:13px;font-weight:600}
+.af-pill:hover{background:#d7e8ff;border-color:var(--blue)}
+.af-pill span{font-size:15px;line-height:1;opacity:.8}
+.xpanel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.xpanel select{min-height:44px;font-size:14px}
+.xtog{grid-column:1/-1;min-height:32px;margin-top:2px;font-size:13.5px}
 
 /* ---------- perks ---------- */
 .perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:34px 0 8px}
@@ -165,6 +177,10 @@ body.km .eyebrow{letter-spacing:0;font-size:14px}
 .src.s-bongthom{background:#ecebff;color:#4434b8}
 .src.s-camhr{background:#e3f1ff;color:#0f4c9e}
 .src.s-jobnet{background:#f1ecff;color:#5b21b6}
+.src.s-cambojob{background:#fff1e6;color:#b45309}
+.src.s-khmeronline{background:#e6f7ef;color:#0f766e}
+.src.s-myworld{background:#fce8f3;color:#9d174d}
+.src.s-hrinc{background:#eef2ff;color:#3730a3}
 .kind{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#f0f3f8;color:#44546c}
 .kind.k-intern{background:var(--okbg);color:var(--ok)}
 .save{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--muted)}
@@ -180,6 +196,8 @@ body.km .eyebrow{letter-spacing:0;font-size:14px}
 .tag{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--bg);color:#44546c;border:1px solid var(--line);display:inline-flex;align-items:center;gap:5px}
 .tag svg{width:14px;height:14px}
 .tag.paid{background:var(--okbg);color:var(--ok);border-color:#bfe7d2}
+.tag.lvl{background:#f0f6ff;color:#1e4d9b;border-color:#d4e4fb}
+.tag.sched{background:#f7f4ff;color:#5b3ba8;border-color:#e4dcfb}
 .tag.soon{background:var(--warnbg);color:var(--warn);border-color:#f6d7a8}
 .tag.gone{background:#fdecec;color:var(--danger);border-color:#f6c7c7}
 .jfoot{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px dashed var(--line)}
@@ -239,6 +257,7 @@ dialog input:focus{border-color:var(--blue);outline:0;background:#fff}
 /* ---------- smaller screens ---------- */
 @media(max-width:1080px){
   .srow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .xpanel{grid-template-columns:repeat(3,minmax(0,1fr))}
   .fq{grid-column:1/-1}
   .go{grid-column:1/-1}
   .perks{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -272,6 +291,7 @@ dialog input:focus{border-color:var(--blue);outline:0;background:#fff}
   .tab svg{display:none}
   .srow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .srow .fld:last-of-type{grid-column:1/-1}
+  .xpanel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .perks{grid-template-columns:minmax(0,1fr);gap:14px}
   .listings{padding:18px 14px;border-radius:22px}
   .opts{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}

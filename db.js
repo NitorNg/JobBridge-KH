@@ -27,5 +27,12 @@ if (!cols.includes('kind')) {
   db.exec("ALTER TABLE internships ADD COLUMN kind TEXT DEFAULT 'job'");
   db.exec("UPDATE internships SET kind='internship' WHERE title LIKE '%intern%' OR title LIKE '%trainee%' OR title LIKE '%apprentice%'");
 }
+if (!cols.includes('salary_min'))  db.exec('ALTER TABLE internships ADD COLUMN salary_min INTEGER');
+if (!cols.includes('salary_max'))  db.exec('ALTER TABLE internships ADD COLUMN salary_max INTEGER');
+if (!cols.includes('salary_text')) db.exec('ALTER TABLE internships ADD COLUMN salary_text TEXT');
+if (!cols.includes('schedule'))    db.exec("ALTER TABLE internships ADD COLUMN schedule TEXT DEFAULT ''");
+if (!cols.includes('level'))       db.exec("ALTER TABLE internships ADD COLUMN level TEXT DEFAULT ''");
+if (!cols.includes('lang'))        db.exec("ALTER TABLE internships ADD COLUMN lang TEXT DEFAULT 'en'");
 db.exec("UPDATE internships SET feed='sample' WHERE feed IS NULL; UPDATE internships SET last_seen=CURRENT_TIMESTAMP WHERE last_seen IS NULL;");
+db.exec('CREATE INDEX IF NOT EXISTS idx_internships_active_kind ON internships(active, kind, posted_at DESC);');
 module.exports = db;

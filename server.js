@@ -69,6 +69,9 @@ app.get('/api/filters', (_q, res) => {
     fields: list('SELECT DISTINCT field v FROM internships WHERE active=1 ORDER BY v'),
     locations: list('SELECT DISTINCT location v FROM internships WHERE active=1 ORDER BY v'),
     sources: db.prepare('SELECT source v, COUNT(*) n FROM internships WHERE active=1 GROUP BY source ORDER BY n DESC').all(),
+    levels: db.prepare("SELECT level v, COUNT(*) n FROM internships WHERE active=1 AND level!='' GROUP BY level").all(),
+    schedules: db.prepare("SELECT schedule v, COUNT(*) n FROM internships WHERE active=1 AND schedule!='' GROUP BY schedule").all(),
+    langs: db.prepare("SELECT lang v, COUNT(*) n FROM internships WHERE active=1 AND lang!='' GROUP BY lang").all(),
     total: db.prepare('SELECT COUNT(*) n FROM internships WHERE active=1').get().n,
     internships: db.prepare("SELECT COUNT(*) n FROM internships WHERE active=1 AND kind='internship'").get().n });
 });
@@ -85,7 +88,7 @@ db.function('has_term', { deterministic: true }, (text, term) => {
 
 const PAGE = 24;
 app.get('/api/internships', maybeAuth, (req, res) => {
-  const { q, field, loc, pay, source, sort, saved, kind } = req.query;
+  const { q, field, loc, pay, source, sources, sort, saved, kind, level, schedule, minPay, within, postLang, hasDeadline } = req.query;
   const w = ['(i.active=1 OR s.user_id IS NOT NULL)'], p = { uid: req.uid || 0 };
   // Search: every word must appear somewhere (title, company, field, location, source or description), in any order.
   // So "intern phnom penh" or "IT intern" now work; before, the whole phrase had to appear exactly as typed.
@@ -96,16 +99,32 @@ app.get('/api/internships', maybeAuth, (req, res) => {
   });
   if (field) { w.push('i.field=@field'); p.field = clean(field, 40); }
   if (loc) { w.push('i.location=@loc'); p.loc = clean(loc, 60); }
-  if (source) { w.push('i.source=@source'); p.source = clean(source, 40); }
+  const srcList = (sources ? String(sources).split(',') : source ? [String(source)] : [])
+    .map(s => clean(s, 40)).filter(Boolean).slice(0, 12);
+  if (srcList.length === 1) { w.push('i.source=@src0'); p.src0 = srcList[0]; }
+  else if (srcList.length > 1) {
+    srcList.forEach((s, idx) => { p['src' + idx] = s; });
+    w.push(`i.source IN (${srcList.map((_, idx) => '@src' + idx).join(',')})`);
+  }
   if (kind === 'internship' || kind === 'job') { w.push('i.kind=@kind'); p.kind = kind; }
   if (pay) w.push(pay === 'paid' ? 'i.paid=1' : 'i.paid=0');
+  if (['entry', 'mid', 'senior'].includes(level)) { w.push('i.level=@level'); p.level = level; }
+  if (['full-time', 'part-time', 'contract'].includes(schedule)) { w.push('i.schedule=@schedule'); p.schedule = schedule; }
+  const minPayNum = parseInt(minPay, 10);
+  if (minPayNum > 0 && minPayNum <= 30000) { w.push('COALESCE(i.salary_max, i.salary_min, 0) >= @minPay'); p.minPay = minPayNum; }
+  const withinDays = parseInt(within, 10);
+  if ([1, 7, 30].includes(withinDays)) { w.push("i.posted_at >= datetime('now', @withinExpr)"); p.withinExpr = `-${withinDays} days`; }
+  if (['en', 'km', 'zh'].includes(postLang)) { w.push('i.lang=@postLang'); p.postLang = postLang; }
+  if (hasDeadline === '1') w.push("i.deadline IS NOT NULL AND i.deadline >= date('now')");
   if (saved === '1' && req.uid) w.push('s.user_id IS NOT NULL');
   const order = sort === 'deadline' ? 'i.deadline IS NULL, i.deadline ASC, i.id DESC'
+    : sort === 'salary' ? 'COALESCE(i.salary_max, i.salary_min) IS NULL, COALESCE(i.salary_max, i.salary_min) DESC, i.posted_at DESC, i.id DESC'
     : "CASE i.kind WHEN 'internship' THEN 0 ELSE 1 END, i.posted_at DESC, i.id DESC";
   const from = `FROM internships i LEFT JOIN saved s ON s.internship_id=i.id AND s.user_id=@uid WHERE ${w.join(' AND ')}`;
   const page = Math.max(0, Math.min(200, parseInt(req.query.page, 10) || 0));
   const total = db.prepare(`SELECT COUNT(*) n ${from}`).get(p).n;
   const rows = db.prepare(`SELECT i.id,i.title,i.company,i.field,i.location,i.paid,i.source,i.description,i.posted_at,i.deadline,i.active,i.kind,
+    i.salary_text,i.salary_min,i.salary_max,i.schedule,i.level,i.lang,
     s.user_id IS NOT NULL AS saved ${from} ORDER BY ${order} LIMIT ${PAGE} OFFSET ${page * PAGE}`).all(p);
   res.json({ total, page, pageSize: PAGE, rows });   // the original URL is never exposed; users go through /go/:id
 });

@@ -46,6 +46,10 @@ Edit `sync.js`: add a connector per site (official API or RSS preferred; check e
 | BongThom | the JSON request its job list page makes (`Job_Controller/get_all`) | `npm run test-source bongthom` |
 | CamHR | the JSON API its Jobs page calls (`api.camhr.com/.../page-query`), newest jobs + an "intern" search | `npm run test-source camhr` |
 | JobNet | jobs written into its search page (`jobnet.com.kh/jobs?kw=intern` and `/jobs`) | `npm run test-source jobnet` |
+| CamboJob | server-rendered paginated HTML (`cambojob.com/jobs/jobs_list.htm`) | `npm run test-source cambojob` |
+| Khmer Online Jobs | server-rendered paginated HTML (`khmeronlinejobs.com/jobs`) | `npm run test-source khmeronline` |
+| MyWorld Careers | public Sourceflow JSON search API (`myworld-careers.com/_sf/api/v1/jobs/search.json`, filtered to Cambodia) | `npm run test-source myworld` |
+| HRINC Jobs | public Angular SSR HTML (`hrincjobs.com/all-jobs`) | `npm run test-source hrinc` |
 | Khmer24 | **off**: Khmer24 answers the scraper with HTTP 403, so the site links to Khmer24's own search instead | – |
 
 `test-source` also saves what the site sent as `debug-<name>.html` or `.json`, which helps when a reader needs fixing.

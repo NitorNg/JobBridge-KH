@@ -6,18 +6,30 @@ const TX = {
   en: {
     script: 'Search. Save. Launch.', heroCta: 'Browse internships', hcNew: 'New',
     lWhat: 'Keyword', lField: 'Field', lLoc: 'Location', lPay: 'Pay',
-    f1t: 'All sites, one search', f1d: 'Jobify, BongThom, CamHR and JobNet together.',
+    moreFilters: 'More filters', lLevel: 'Experience level', lSched: 'Schedule', lMinPay: 'Minimum salary', lWithin: 'Posted', lLang: 'Listing language',
+    lvlAll: 'All levels', lvlEntry: 'Entry & Fresh Grad', lvlMid: 'Mid-level', lvlSenior: 'Senior & Manager',
+    tagEntry: 'Entry-level', tagMid: 'Mid-level', tagSenior: 'Senior',
+    schedAll: 'Any schedule', schedFull: 'Full-time', schedPart: 'Part-time', schedContract: 'Contract / Freelance',
+    tagFull: 'Full-time', tagPart: 'Part-time', tagContract: 'Contract',
+    minPayAll: 'Any salary', withinAll: 'Any time', within1: 'Last 24 hours', within7: 'Last 7 days', within30: 'Last 30 days',
+    langAll: 'Any language', langEn: 'English', langKm: 'Khmer (ខ្មែរ)', langZh: 'Chinese (中文)',
+    hasDeadline: 'Open deadline only', sortSalary: 'Highest salary',
+    f1t: 'All sites, one search', f1d: 'Jobify, BongThom, CamHR, JobNet, CamboJob, Khmer Online, MyWorld and HRINC together.',
     f2t: 'Always fresh', f2d: 'Listings refresh every 6 hours.',
     f3t: 'Apply at the source', f3d: 'Each listing opens the original post.',
     f4t: 'Save for later', f4d: 'Keep a shortlist with a free account.',
     latest: 'Latest listings', howTitle: 'How it works', howSub: 'From search to application in four steps.',
-    h1t: 'Search', h1d: 'Type a role, skill or company.', h2t: 'Filter', h2d: 'Pick a field, location and pay.',
+    h1t: 'Search', h1d: 'Type a role, skill or company.', h2t: 'Filter', h2d: 'Pick a field, location, level and pay.',
     h3t: 'Save', h3d: 'Tap the heart on the ones you like.', h4t: 'Apply', h4d: 'Open the original post and apply there.',
     stFresh: 'between updates', bandT: 'Made for students and fresh graduates in Cambodia.',
     brand: 'Cambodia Jobs', brandSub: '& Internships', footBrand: 'Cambodia Jobs & Internships',
     navAll: 'All listings', navIntern: 'Internships', navJobs: 'Jobs', navSaved: 'Saved',
     signup: 'Sign up', login: 'Log in', logout: 'Log out',
-    pill: 'One search across Jobify, BongThom, CamHR and JobNet', k24: 'Search on Khmer24', lnk: 'Search on LinkedIn', title: 'Find your next internship in Cambodia',
+    pill: "One search across Cambodia's top job sites",
+    pillWith: names => `One search across ${names}`,
+    f1dWith: names => `${names} together.`,
+    footWith: names => `Listings come from ${names}, with links to Khmer24 and LinkedIn search. "View" opens the original posting on that site, where you apply.`,
+    k24: 'Search on Khmer24', lnk: 'Search on LinkedIn', title: 'Find your next internship in Cambodia',
     sub: "Jobs and internships from Cambodia's top job sites in one place, refreshed every 6 hours.",
     stTotal: 'open listings', stIntern: 'internships', stSources: 'job sites',
     ph: 'Job title, company or skill', kindAll: 'All types', kindIntern: 'Internships only', kindJob: 'Jobs only',
@@ -30,7 +42,7 @@ const TX = {
     more: 'Show more', intern: 'Internship', job: 'Job', paid: 'Paid', view: 'View on', save: 'Save', saved: 'Saved',
     daysLeft: n => n === 0 ? 'Closes today' : `${n} day${n === 1 ? '' : 's'} left`, closed: 'Closed', gone: 'No longer listed',
     today: 'Posted today', ago: n => n === 1 ? 'Posted yesterday' : `Posted ${n} days ago`,
-    foot: 'Listings come from Jobify, BongThom, CamHR and JobNet, with links to Khmer24 and LinkedIn search. "View" opens the original posting on that site, where you apply.',
+    foot: 'Listings come from Cambodia’s leading job boards, with links to Khmer24 and LinkedIn search. "View" opens the original posting on that site, where you apply.',
     privacy: 'We store only your name, email and saved listings.', delete: 'Delete my account',
     phName: 'Your name', phEmail: 'Email', phPass: 'Password (8+ characters)',
     dlgNote: 'We store only your name and email. Passwords are hashed and never readable.', cancel: 'Cancel',
@@ -42,18 +54,30 @@ const TX = {
   km: {
     script: 'ស្វែងរក។ រក្សាទុក។ ចាប់ផ្តើម។', heroCta: 'មើលកម្មសិក្សា', hcNew: 'ថ្មី',
     lWhat: 'ពាក្យគន្លឹះ', lField: 'ផ្នែក', lLoc: 'ទីតាំង', lPay: 'ប្រាក់ខែ',
-    f1t: 'គេហទំព័រទាំងអស់ ស្វែងរកតែម្តង', f1d: 'Jobify, BongThom, CamHR និង JobNet នៅកន្លែងតែមួយ។',
+    moreFilters: 'តម្រងបន្ថែម', lLevel: 'កម្រិតបទពិសោធន៍', lSched: 'ម៉ោងការងារ', lMinPay: 'ប្រាក់ខែអប្បបរមា', lWithin: 'ថ្ងៃប្រកាស', lLang: 'ភាសាប្រកាស',
+    lvlAll: 'គ្រប់កម្រិត', lvlEntry: 'ចាប់ផ្តើម / ទើបបញ្ចប់ការសិក្សា', lvlMid: 'កម្រិតមធ្យម', lvlSenior: 'កម្រិតខ្ពស់ / អ្នកគ្រប់គ្រង',
+    tagEntry: 'កម្រិតដំបូង', tagMid: 'កម្រិតមធ្យម', tagSenior: 'កម្រិតខ្ពស់',
+    schedAll: 'គ្រប់ប្រភេទម៉ោង', schedFull: 'ពេញម៉ោង', schedPart: 'ក្រៅម៉ោង', schedContract: 'កិច្ចសន្យា / ឯករាជ្យ',
+    tagFull: 'ពេញម៉ោង', tagPart: 'ក្រៅម៉ោង', tagContract: 'កិច្ចសន្យា',
+    minPayAll: 'គ្រប់ប្រាក់ខែ', withinAll: 'គ្រប់ពេលវេលា', within1: '២៤ ម៉ោងចុងក្រោយ', within7: '៧ ថ្ងៃចុងក្រោយ', within30: '៣០ ថ្ងៃចុងក្រោយ',
+    langAll: 'គ្រប់ភាសា', langEn: 'អង់គ្លេស (English)', langKm: 'ខ្មែរ', langZh: 'ចិន (中文)',
+    hasDeadline: 'តែការប្រកាសនៅបើកកាលបរិច្ឆេទ', sortSalary: 'ប្រាក់ខែខ្ពស់បំផុត',
+    f1t: 'គេហទំព័រទាំងអស់ ស្វែងរកតែម្តង', f1d: 'ប្រមូលផ្តុំគេហទំព័រការងារល្បីៗនៅកម្ពុជានៅកន្លែងតែមួយ។',
     f2t: 'ថ្មីជានិច្ច', f2d: 'ធ្វើបច្ចុប្បន្នភាពរៀងរាល់ ៦ ម៉ោង។',
     f3t: 'ដាក់ពាក្យនៅគេហទំព័រដើម', f3d: 'ការប្រកាសនីមួយៗបើកទៅការប្រកាសដើម។',
     f4t: 'រក្សាទុកសម្រាប់ពេលក្រោយ', f4d: 'រក្សាបញ្ជីខ្លីដោយគណនីឥតគិតថ្លៃ។',
     latest: 'ការប្រកាសថ្មីៗ', howTitle: 'របៀបប្រើប្រាស់', howSub: 'ពីការស្វែងរក ដល់ការដាក់ពាក្យ ក្នុងបួនជំហាន។',
-    h1t: 'ស្វែងរក', h1d: 'វាយមុខតំណែង ជំនាញ ឬក្រុមហ៊ុន។', h2t: 'តម្រង', h2d: 'ជ្រើសរើសផ្នែក ទីតាំង និងប្រាក់ខែ។',
+    h1t: 'ស្វែងរក', h1d: 'វាយមុខតំណែង ជំនាញ ឬក្រុមហ៊ុន។', h2t: 'តម្រង', h2d: 'ជ្រើសរើសផ្នែក ទីតាំង កម្រិត និងប្រាក់ខែ។',
     h3t: 'រក្សាទុក', h3d: 'ចុចរូបបេះដូងលើការប្រកាសដែលអ្នកចូលចិត្ត។', h4t: 'ដាក់ពាក្យ', h4d: 'បើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។',
     stFresh: 'រវាងការធ្វើបច្ចុប្បន្នភាព', bandT: 'បង្កើតឡើងសម្រាប់និស្សិត និងអ្នកទើបបញ្ចប់ការសិក្សានៅកម្ពុជា។',
     brand: 'ការងារកម្ពុជា', brandSub: 'និងកម្មសិក្សា', footBrand: 'ការងារ និងកម្មសិក្សាកម្ពុជា',
     navAll: 'ទាំងអស់', navIntern: 'កម្មសិក្សា', navJobs: 'ការងារ', navSaved: 'បានរក្សាទុក',
     signup: 'ចុះឈ្មោះ', login: 'ចូលគណនី', logout: 'ចាកចេញ',
-    pill: 'ស្វែងរកតែម្តង ពី Jobify, BongThom, CamHR និង JobNet', k24: 'ស្វែងរកនៅ Khmer24', lnk: 'ស្វែងរកនៅ LinkedIn', title: 'ស្វែងរកកម្មសិក្សាបន្ទាប់របស់អ្នក នៅកម្ពុជា',
+    pill: 'ស្វែងរកតែម្តង ពីគេហទំព័រការងារល្បីៗនៅកម្ពុជា',
+    pillWith: names => `ស្វែងរកតែម្តង ពី ${names}`,
+    f1dWith: names => `${names} នៅកន្លែងតែមួយ។`,
+    footWith: names => `ការប្រកាសទាំងនេះមកពី ${names} ព្រមទាំងតំណទៅការស្វែងរកនៅ Khmer24 និង LinkedIn។ ចុច “មើលនៅ” ដើម្បីបើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។`,
+    k24: 'ស្វែងរកនៅ Khmer24', lnk: 'ស្វែងរកនៅ LinkedIn', title: 'ស្វែងរកកម្មសិក្សាបន្ទាប់របស់អ្នក នៅកម្ពុជា',
     sub: 'ការងារ និងកម្មសិក្សាពីគេហទំព័រការងារល្បីៗនៅកម្ពុជា នៅកន្លែងតែមួយ ធ្វើបច្ចុប្បន្នភាពរៀងរាល់ ៦ ម៉ោង។',
     stTotal: 'ការប្រកាសកំពុងបើក', stIntern: 'កម្មសិក្សា', stSources: 'គេហទំព័រការងារ',
     ph: 'មុខតំណែង ក្រុមហ៊ុន ឬជំនាញ', kindAll: 'គ្រប់ប្រភេទ', kindIntern: 'តែកម្មសិក្សា', kindJob: 'តែការងារ',
@@ -66,7 +90,7 @@ const TX = {
     more: 'បង្ហាញបន្ថែម', intern: 'កម្មសិក្សា', job: 'ការងារ', paid: 'មានប្រាក់ខែ', view: 'មើលនៅ', save: 'រក្សាទុក', saved: 'បានរក្សាទុក',
     daysLeft: n => n === 0 ? 'ផុតកំណត់ថ្ងៃនេះ' : `នៅសល់ ${n} ថ្ងៃ`, closed: 'ផុតកំណត់', gone: 'លែងមានក្នុងបញ្ជី',
     today: 'ប្រកាសថ្ងៃនេះ', ago: n => n === 1 ? 'ប្រកាសម្សិលមិញ' : `ប្រកាស ${n} ថ្ងៃមុន`,
-    foot: 'ការប្រកាសទាំងនេះមកពី Jobify, BongThom, CamHR និង JobNet ព្រមទាំងតំណទៅការស្វែងរកនៅ Khmer24 និង LinkedIn។ ចុច “មើលនៅ” ដើម្បីបើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។',
+    foot: 'ការប្រកាសទាំងនេះមកពីគេហទំព័រការងារល្បីៗនៅកម្ពុជា ព្រមទាំងតំណទៅការស្វែងរកនៅ Khmer24 និង LinkedIn។ ចុច “មើលនៅ” ដើម្បីបើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។',
     privacy: 'យើងរក្សាទុកតែឈ្មោះ អ៊ីមែល និងការប្រកាសដែលអ្នកបានរក្សាទុកប៉ុណ្ណោះ។', delete: 'លុបគណនីរបស់ខ្ញុំ',
     phName: 'ឈ្មោះរបស់អ្នក', phEmail: 'អ៊ីមែល', phPass: 'ពាក្យសម្ងាត់ (៨ តួអក្សរឡើងទៅ)',
     dlgNote: 'យើងរក្សាទុកតែឈ្មោះ និងអ៊ីមែល។ ពាក្យសម្ងាត់ត្រូវបានការពារ ហើយគ្មាននរណាអានបានទេ។', cancel: 'បោះបង់',
@@ -80,21 +104,40 @@ let lang = 'en';
 try { if (localStorage.getItem('lang') === 'km') lang = 'km'; } catch {}
 const t = k => TX[lang][k] ?? TX.en[k];
 
+function joinSourceNames(list) {
+  if (!list.length) return '';
+  if (list.length === 1) return list[0];
+  const conj = lang === 'km' ? ' និង ' : ' and ';
+  return list.slice(0, -1).join(', ') + conj + list[list.length - 1];
+}
+
+function updateSourceCopy() {
+  if (!filters || !filters.sources || !filters.sources.length) return;
+  const names = joinSourceNames(filters.sources.map(s => s.v));
+  const pill = document.querySelector('[data-t="pill"]');
+  const f1d = document.querySelector('[data-t="f1d"]');
+  const foot = document.querySelector('[data-t="foot"]');
+  if (pill) pill.textContent = t('pillWith')(names);
+  if (f1d) f1d.textContent = t('f1dWith')(names);
+  if (foot) foot.textContent = t('footWith')(names);
+}
+
 // ---------- sample data, used only when the server isn't running (e.g. VS Code Live Server) ----------
 const DEMO = [
-  ['Software Engineering Intern', 'Telecommunications', 'IT', 'Phnom Penh', 1, 'Jobify', 'IT · $150-$200 · Level: Intern · Skills: React, Node.js', 'internship', 12, 0],
-  ['Digital Marketing Intern', 'Wing Bank', 'Marketing', 'Phnom Penh', 1, 'BongThom', 'Plan social campaigns and track analytics. Salary: $200', 'internship', 9, 1],
-  ['Graphic Design Intern', 'Angkor Creative Studio', 'Design', 'Siem Reap', 0, 'CamHR', 'Create posters and visuals for tourism clients.', 'internship', 16, 1],
-  ['Data Analyst Intern', 'Banking', 'IT', 'Phnom Penh', 1, 'Jobify', 'Data · $200 · Level: Intern · Skills: SQL, Power BI', 'internship', 5, 2],
-  ['Accounting Intern', 'Audit firm', 'Finance', 'Phnom Penh', 1, 'BongThom', 'Assist the audit team with reconciliations. Salary: $150', 'internship', 21, 3],
-  ['Junior Web Developer', 'Information Technology', 'IT', 'Phnom Penh', 1, 'Jobify', 'IT · $400-$600 · Level: Junior · Skills: PHP, Laravel', 'job', 25, 1],
-  ['Sales Executive', 'Retail', 'Marketing', 'Battambang', 1, 'CamHR', 'Full-time · 1 year experience · $300+', 'job', 18, 4],
-  ['Content Writer Intern', 'Media company', 'Media', 'Phnom Penh', 0, 'CamHR', 'Write short articles in English and Khmer.', 'internship', 3, 5]
-].map(([title, company, field, location, paid, source, description, kind, days, age], i) => ({
+  ['Software Engineering Intern', 'Telecommunications', 'IT', 'Phnom Penh', 1, 'Jobify', 'IT · $150 – $200 · Level: Intern · Skills: React, Node.js', 'internship', 12, 0, 150, 200, '$150 – $200', 'full-time', 'entry', 'en'],
+  ['Digital Marketing Intern', 'Wing Bank', 'Marketing', 'Phnom Penh', 1, 'BongThom', 'Plan social campaigns and track analytics · $200', 'internship', 9, 1, 200, 200, '$200', 'full-time', 'entry', 'en'],
+  ['Graphic Design Intern', 'Angkor Creative Studio', 'Design', 'Siem Reap', 0, 'CamHR', 'Create posters and visuals for tourism clients.', 'internship', 16, 1, null, null, null, 'part-time', 'entry', 'en'],
+  ['Data Analyst Intern', 'Banking', 'IT', 'Phnom Penh', 1, 'Jobify', 'Data · $200 · Level: Intern · Skills: SQL, Power BI', 'internship', 5, 2, 200, 200, '$200', 'full-time', 'entry', 'en'],
+  ['Accounting Intern', 'Audit Firm', 'Finance', 'Phnom Penh', 1, 'CamboJob', 'Assist the audit team with reconciliations · $150', 'internship', 21, 3, 150, 150, '$150', 'full-time', 'entry', 'en'],
+  ['Junior Web Developer', 'Information Technology', 'IT', 'Phnom Penh', 1, 'Khmer Online', 'IT · $400 – $600 · Skills: PHP, Laravel', 'job', 25, 1, 400, 600, '$400 – $600', 'full-time', 'entry', 'en'],
+  ['Sales Executive', 'Retail', 'Marketing', 'Battambang', 1, 'MyWorld', 'Full-time · 1 year experience · $300+', 'job', 18, 4, 300, null, '$300+', 'full-time', 'mid', 'en'],
+  ['Content Writer Intern', 'Media Company', 'Media', 'Phnom Penh', 0, 'HRINC', 'Write short articles in English and Khmer.', 'internship', 3, 5, null, null, null, 'contract', 'entry', 'en']
+].map(([title, company, field, location, paid, source, description, kind, days, age, salary_min, salary_max, salary_text, schedule, level, postLang], i) => ({
   id: i + 1, title, company, field, location, paid, source, description, kind, active: 1,
+  salary_min, salary_max, salary_text, schedule, level, lang: postLang,
   deadline: new Date(Date.now() + days * 864e5).toISOString().slice(0, 10),
   posted_at: new Date(Date.now() - age * 864e5).toISOString().slice(0, 19).replace('T', ' '),
-  url: { Jobify: 'https://jobify.works/', Khmer24: 'https://www.khmer24.com/en/jobs', BongThom: 'https://www.bongthom.com/', CamHR: 'https://www.camhr.com/' }[source]
+  url: { Jobify: 'https://jobify.works/', BongThom: 'https://www.bongthom.com/', CamHR: 'https://www.camhr.com/', JobNet: 'https://www.jobnet.com.kh/', CamboJob: 'https://www.cambojob.com/', 'Khmer Online': 'https://www.khmeronlinejobs.com/', MyWorld: 'https://www.myworld-careers.com/', HRINC: 'https://www.hrincjobs.com/' }[source]
 }));
 
 let me = null, mode = 'login', demo = false, timer, seq = 0, page = 0, rows = [], total = 0, filters = null;
@@ -118,7 +161,8 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach(el => { const v = TX[lang][el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
   document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
   document.querySelectorAll('.langsw button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-  renderUser(); renderChips(); render(); renderHero();
+  updateSourceCopy();
+  renderUser(); renderChips(); renderActiveFilters(); render(); renderHero();
 }
 document.querySelector('.langsw').onclick = e => {
   const b = e.target.closest('button'); if (!b || b.dataset.lang === lang) return;
@@ -134,27 +178,73 @@ function renderUser() {
   $('delAcc').hidden = !me;
 }
 
-// ---------- search ----------
-const FILTER_IDS = ['q', 'kind', 'field', 'loc', 'source', 'pay', 'sort'];
-let source = '';
-const val = id => id === 'source' ? source : $(id).value.trim();
+// ---------- search & extra filters ----------
+const FILTER_IDS = ['q', 'kind', 'field', 'loc', 'pay', 'level', 'schedule', 'minPay', 'within', 'postLang', 'sort'];
+const EXTRA_IDS = ['level', 'schedule', 'minPay', 'within', 'postLang'];
+let selectedSources = new Set();
+const val = id => $(id) ? $(id).value.trim() : '';
 const words = s => s.toLowerCase().split(/\s+/).filter(Boolean);
 
 function demoQuery(pg) {
   const w = words(val('q'));
+  const minPayNum = parseInt(val('minPay'), 10) || 0;
+  const withinDays = parseInt(val('within'), 10) || 0;
+  const now = Date.now();
+  const todayStr = new Date().toISOString().slice(0, 10);
   let r = DEMO.filter(x => {
     const hay = [x.title, x.company, x.field, x.location, x.source, x.description].join(' ').toLowerCase();
+    const salVal = x.salary_max ?? x.salary_min ?? 0;
+    const ageDays = x.posted_at ? (now - Date.parse(x.posted_at.replace(' ', 'T') + 'Z')) / 864e5 : 999;
     return w.every(word => hay.includes(word)) &&
-      (!val('kind') || x.kind === val('kind')) && (!val('field') || x.field === val('field')) && (!val('loc') || x.location === val('loc')) &&
-      (!source || x.source === source) && (!val('pay') || x.paid === (val('pay') === 'paid' ? 1 : 0)) &&
+      (!val('kind') || x.kind === val('kind')) &&
+      (!val('field') || x.field === val('field')) &&
+      (!val('loc') || x.location === val('loc')) &&
+      (!selectedSources.size || selectedSources.has(x.source)) &&
+      (!val('pay') || x.paid === (val('pay') === 'paid' ? 1 : 0)) &&
+      (!val('level') || x.level === val('level')) &&
+      (!val('schedule') || x.schedule === val('schedule')) &&
+      (!minPayNum || salVal >= minPayNum) &&
+      (!withinDays || ageDays <= withinDays) &&
+      (!val('postLang') || x.lang === val('postLang')) &&
+      (!$('hasDeadline').checked || (x.deadline && x.deadline >= todayStr)) &&
       (!$('onlySaved').checked || localSaved.has(x.id));
   });
-  if (val('sort') === 'deadline') r.sort((a, b) => a.deadline.localeCompare(b.deadline));
+  if (val('sort') === 'deadline') r.sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
+  else if (val('sort') === 'salary') r.sort((a, b) => ((b.salary_max ?? b.salary_min ?? -1) - (a.salary_max ?? a.salary_min ?? -1)) || b.posted_at.localeCompare(a.posted_at));
   else r.sort((a, b) => (a.kind === 'internship' ? 0 : 1) - (b.kind === 'internship' ? 0 : 1) || b.posted_at.localeCompare(a.posted_at));
   return { total: r.length, rows: r.slice(pg * 24, pg * 24 + 24).map(x => ({ ...x, saved: localSaved.has(x.id) })) };
 }
 
+function renderActiveFilters() {
+  const pills = [];
+  const labelOf = id => { const el = $(id); return el && el.selectedIndex > 0 ? el.options[el.selectedIndex].text : ''; };
+
+  let extraCount = 0;
+  for (const id of EXTRA_IDS) {
+    if (val(id)) { extraCount++; pills.push({ key: id, text: labelOf(id) }); }
+  }
+  if ($('hasDeadline')?.checked) { extraCount++; pills.push({ key: 'hasDeadline', text: t('hasDeadline') }); }
+
+  if (val('field')) pills.unshift({ key: 'field', text: val('field') });
+  if (val('loc')) pills.unshift({ key: 'loc', text: val('loc') });
+  if (val('pay')) pills.unshift({ key: 'pay', text: labelOf('pay') });
+  if ($('onlySaved')?.checked) pills.push({ key: 'onlySaved', text: t('savedOnly') });
+  for (const s of selectedSources) pills.push({ key: 'src:' + s, text: s });
+
+  const badge = $('xCount'), btn = $('moreFiltersBtn');
+  if (badge && btn) {
+    badge.textContent = extraCount;
+    badge.hidden = extraCount === 0;
+    btn.classList.toggle('has', extraCount > 0);
+  }
+  const box = $('activeFilters');
+  if (box) {
+    box.innerHTML = pills.map(p => `<button type="button" class="af-pill" data-clear="${esc(p.key)}">${esc(p.text)}<span aria-hidden="true">×</span></button>`).join('');
+  }
+}
+
 async function load(reset = true) {
+  renderActiveFilters();
   const my = ++seq;
   if (reset) { page = 0; if (!rows.length) $('list').innerHTML = '<div class="skel"></div>'.repeat(6); }
   let data;
@@ -162,6 +252,8 @@ async function load(reset = true) {
   else {
     const p = new URLSearchParams();
     FILTER_IDS.forEach(id => val(id) && p.set(id, val(id)));
+    if (selectedSources.size) p.set('sources', [...selectedSources].join(','));
+    if ($('hasDeadline')?.checked) p.set('hasDeadline', '1');
     if ($('onlySaved').checked) p.set('saved', '1');
     p.set('page', page);
     try { data = await api('/api/internships?' + p); }
@@ -177,11 +269,24 @@ function daysUntil(d) { const ms = Date.parse(d + 'T23:59:59'); return isNaN(ms)
 function daysSince(s) { const ms = Date.parse(String(s).replace(' ', 'T') + 'Z'); return isNaN(ms) ? null : Math.max(0, Math.floor((Date.now() - ms) / 864e5)); }
 const srcClass = s => 's-' + String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 
+function levelTag(x) {
+  if (!x.level || (x.kind === 'internship' && x.level === 'entry')) return '';
+  const map = { entry: t('tagEntry'), mid: t('tagMid'), senior: t('tagSenior') };
+  return map[x.level] ? `<span class="tag lvl">${esc(map[x.level])}</span>` : '';
+}
+function schedTag(x) {
+  if (!x.schedule) return '';
+  const map = { 'full-time': t('tagFull'), 'part-time': t('tagPart'), contract: t('tagContract') };
+  return map[x.schedule] ? `<span class="tag sched">${esc(map[x.schedule])}</span>` : '';
+}
+
 function card(x) {
   const href = demo ? x.url : '/go/' + (+x.id);
   const left = x.deadline ? daysUntil(x.deadline) : null, age = x.posted_at ? daysSince(x.posted_at) : null;
   const deadline = left == null ? '' : left < 0 ? `<span class="tag gone">${t('closed')}</span>`
     : `<span class="tag ${left <= 7 ? 'soon' : ''}"><svg><use href="#i-clock"/></svg>${t('daysLeft')(left)}</span>`;
+  const payTag = x.salary_text ? `<span class="tag paid">${esc(x.salary_text)}</span>`
+    : x.paid ? `<span class="tag paid">${t('paid')}</span>` : '';
   return `<article class="job">
     <div class="jtop"><span class="src ${srcClass(x.source)}">${esc(x.source)}</span>
       <span class="kind ${x.kind === 'internship' ? 'k-intern' : ''}">${x.kind === 'internship' ? t('intern') : t('job')}</span>
@@ -189,7 +294,7 @@ function card(x) {
     <h3>${esc(x.title)}</h3>
     <div class="meta"><span><svg><use href="#i-building"/></svg>${esc(x.company)}</span><span><svg><use href="#i-pin"/></svg>${esc(x.location)}</span></div>
     ${x.description ? `<p class="desc">${esc(x.description)}</p>` : ''}
-    <div class="tags"><span class="tag">${esc(x.field)}</span>${x.paid ? `<span class="tag paid">${t('paid')}</span>` : ''}${deadline}${x.active === 0 ? `<span class="tag gone">${t('gone')}</span>` : ''}</div>
+    <div class="tags"><span class="tag">${esc(x.field)}</span>${levelTag(x)}${schedTag(x)}${payTag}${deadline}${x.active === 0 ? `<span class="tag gone">${t('gone')}</span>` : ''}</div>
     <div class="jfoot"><span class="posted">${age == null ? '' : age === 0 ? t('today') : t('ago')(age)}</span>
       <a class="btn solid view" href="${esc(href)}" target="_blank" rel="noopener">${t('view')} ${esc(x.source)}<svg><use href="#i-out"/></svg></a></div>
   </article>`;
@@ -213,10 +318,21 @@ function render() {
 function renderChips() {
   if (!filters) return;
   const all = filters.sources.reduce((a, s) => a + s.n, 0);
+  const allOn = selectedSources.size === 0;
   $('chips').innerHTML = [{ v: '', n: all, label: t('allSources') }, ...filters.sources.map(s => ({ v: s.v, n: s.n, label: s.v }))]
-    .map(c => `<button type="button" class="chip ${c.v === source ? 'on' : ''}" data-src="${esc(c.v)}" aria-pressed="${c.v === source}">${esc(c.label)}<i>${c.n}</i></button>`).join('');
+    .map(c => {
+      const on = c.v === '' ? allOn : selectedSources.has(c.v);
+      return `<button type="button" class="chip ${on ? 'on' : ''}" data-src="${esc(c.v)}" aria-pressed="${on}">${esc(c.label)}<i>${c.n}</i></button>`;
+    }).join('');
 }
-$('chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; source = b.dataset.src; renderChips(); load(); };
+$('chips').onclick = e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const v = b.dataset.src;
+  if (!v) selectedSources.clear();
+  else if (selectedSources.has(v)) selectedSources.delete(v);
+  else selectedSources.add(v);
+  renderChips(); load();
+};
 
 let heroRows = [];
 function renderHero() {
@@ -233,11 +349,34 @@ $('heroCta').onclick = e => {
   $('kind').value = 'internship'; $('onlySaved').checked = false; load();
   $('results').scrollIntoView({ behavior: 'smooth' });
 };
+$('moreFiltersBtn').onclick = () => {
+  const panel = $('xpanel');
+  const open = panel.hidden;
+  panel.hidden = !open;
+  $('moreFiltersBtn').setAttribute('aria-expanded', String(open));
+};
+$('activeFilters').onclick = e => {
+  const b = e.target.closest('.af-pill'); if (!b) return;
+  const k = b.dataset.clear;
+  if (k.startsWith('src:')) { selectedSources.delete(k.slice(4)); renderChips(); }
+  else if (k === 'hasDeadline') $('hasDeadline').checked = false;
+  else if (k === 'onlySaved') $('onlySaved').checked = false;
+  else if ($(k)) $(k).value = '';
+  load();
+};
 $('sform').onsubmit = e => { e.preventDefault(); clearTimeout(timer); load(); };
 $('q').oninput = () => { clearTimeout(timer); timer = setTimeout(load, 300); };   // search as you type
-['kind', 'field', 'loc', 'pay', 'sort'].forEach(id => $(id).onchange = () => load());
+['kind', 'field', 'loc', 'pay', 'level', 'schedule', 'minPay', 'within', 'postLang', 'sort'].forEach(id => $(id).onchange = () => load());
+$('hasDeadline').onchange = () => load();
 $('onlySaved').onchange = () => { if ($('onlySaved').checked && !demo && !me) { $('onlySaved').checked = false; toast(t('loginToSave')); return openAuth('login'); } load(); };
-$('clear').onclick = () => { ['q', 'kind', 'field', 'loc', 'pay'].forEach(id => $(id).value = ''); $('sort').value = 'new'; $('onlySaved').checked = false; source = ''; renderChips(); load(); };
+$('clear').onclick = () => {
+  ['q', 'kind', 'field', 'loc', 'pay', 'level', 'schedule', 'minPay', 'within', 'postLang'].forEach(id => $(id).value = '');
+  $('sort').value = 'new';
+  $('hasDeadline').checked = false;
+  $('onlySaved').checked = false;
+  selectedSources.clear();
+  renderChips(); load();
+};
 $('more').onclick = () => { page++; load(false); };
 document.querySelectorAll('.nl[data-kind]').forEach(b => b.onclick = () => { $('kind').value = b.dataset.kind; $('onlySaved').checked = false; load(); });
 $('navSaved').onclick = () => { $('onlySaved').checked = true; $('onlySaved').onchange(); };
@@ -296,6 +435,7 @@ function showFilters(f) {
   filters = f;
   fillSelect('field', f.fields); fillSelect('loc', f.locations);
   $('sTotal').textContent = f.total.toLocaleString(); $('sIntern').textContent = f.internships.toLocaleString(); $('sSources').textContent = f.sources.length;
+  updateSourceCopy();
   renderChips();
 }
 function startDemo() {

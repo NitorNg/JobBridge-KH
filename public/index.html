@@ -56,7 +56,7 @@
 <section class="hero">
   <div class="wrap heroin">
     <div class="htext">
-      <span class="pill" data-t="pill">One search across Jobify, BongThom, CamHR and JobNet</span>
+      <span class="pill" data-t="pill">One search across Cambodia's top job sites</span>
       <h1 data-t="title">Find your next internship in Cambodia</h1>
       <p class="script" data-t="script">Search. Save. Launch.</p>
       <p class="lead" data-t="sub">Jobs and internships from Cambodia's top job sites in one place, refreshed every 6 hours.</p>
@@ -89,10 +89,55 @@
       <select id="kind" class="vh" tabindex="-1" aria-hidden="true"><option value="" data-t="kindAll">All types</option><option value="internship" data-t="kindIntern">Internships only</option><option value="job" data-t="kindJob">Jobs only</option></select>
       <button class="btn solid go" id="go" type="submit"><svg><use href="#i-search"/></svg><span data-t="go">Search</span></button>
     </form>
+    <div class="xbar">
+      <button type="button" class="xbtn" id="moreFiltersBtn" aria-expanded="false" aria-controls="xpanel">
+        <svg><use href="#i-filter"/></svg><span data-t="moreFilters">More filters</span><i id="xCount" class="xcount" hidden>0</i>
+      </button>
+      <div class="af-pills" id="activeFilters" aria-label="Active filters"></div>
+    </div>
+    <div class="xpanel" id="xpanel" hidden>
+      <label class="fld"><span class="flab" data-t="lLevel">Experience level</span>
+        <select id="level">
+          <option value="" data-t="lvlAll">All levels</option>
+          <option value="entry" data-t="lvlEntry">Entry &amp; Fresh Grad</option>
+          <option value="mid" data-t="lvlMid">Mid-level</option>
+          <option value="senior" data-t="lvlSenior">Senior &amp; Manager</option>
+        </select></label>
+      <label class="fld"><span class="flab" data-t="lSched">Schedule</span>
+        <select id="schedule">
+          <option value="" data-t="schedAll">Any schedule</option>
+          <option value="full-time" data-t="schedFull">Full-time</option>
+          <option value="part-time" data-t="schedPart">Part-time</option>
+          <option value="contract" data-t="schedContract">Contract / Freelance</option>
+        </select></label>
+      <label class="fld"><span class="flab" data-t="lMinPay">Minimum salary</span>
+        <select id="minPay">
+          <option value="" data-t="minPayAll">Any salary</option>
+          <option value="150">$150+/mo</option>
+          <option value="300">$300+/mo</option>
+          <option value="500">$500+/mo</option>
+          <option value="1000">$1,000+/mo</option>
+        </select></label>
+      <label class="fld"><span class="flab" data-t="lWithin">Posted</span>
+        <select id="within">
+          <option value="" data-t="withinAll">Any time</option>
+          <option value="1" data-t="within1">Last 24 hours</option>
+          <option value="7" data-t="within7">Last 7 days</option>
+          <option value="30" data-t="within30">Last 30 days</option>
+        </select></label>
+      <label class="fld"><span class="flab" data-t="lLang">Listing language</span>
+        <select id="postLang">
+          <option value="" data-t="langAll">Any language</option>
+          <option value="en" data-t="langEn">English</option>
+          <option value="km" data-t="langKm">Khmer (ខ្មែរ)</option>
+          <option value="zh" data-t="langZh">Chinese (中文)</option>
+        </select></label>
+      <label class="tog xtog"><input type="checkbox" id="hasDeadline"><span data-t="hasDeadline">Open deadline only</span></label>
+    </div>
   </section>
 
   <section class="perks" aria-label="Why use it">
-    <div class="perk"><span class="tile"><svg><use href="#i-layers"/></svg></span><div><b data-t="f1t">All sites, one search</b><p data-t="f1d">Jobify, BongThom, CamHR and JobNet together.</p></div></div>
+    <div class="perk"><span class="tile"><svg><use href="#i-layers"/></svg></span><div><b data-t="f1t">All sites, one search</b><p data-t="f1d">Cambodia's top job boards together in one feed.</p></div></div>
     <div class="perk"><span class="tile"><svg><use href="#i-refresh"/></svg></span><div><b data-t="f2t">Always fresh</b><p data-t="f2d">Listings refresh every 6 hours.</p></div></div>
     <div class="perk"><span class="tile"><svg><use href="#i-shield"/></svg></span><div><b data-t="f3t">Apply at the source</b><p data-t="f3d">Each listing opens the original post.</p></div></div>
     <div class="perk"><span class="tile"><svg><use href="#i-bookmark"/></svg></span><div><b data-t="f4t">Save for later</b><p data-t="f4d">Keep a shortlist with a free account.</p></div></div>
@@ -108,7 +153,7 @@
     <div class="frow">
       <div class="chips" id="chips" role="group" aria-label="Source"></div>
       <div class="opts">
-        <select id="sort" aria-label="Sort"><option value="new" data-t="sortNew">Newest</option><option value="deadline" data-t="sortDeadline">Deadline soon</option></select>
+        <select id="sort" aria-label="Sort"><option value="new" data-t="sortNew">Newest</option><option value="deadline" data-t="sortDeadline">Deadline soon</option><option value="salary" data-t="sortSalary">Highest salary</option></select>
         <label class="tog"><input type="checkbox" id="onlySaved"><span data-t="savedOnly">Saved only</span></label>
         <button class="link clear-wrap" id="clear" type="button" data-t="clear">Clear filters</button>
       </div>
@@ -143,7 +188,7 @@
 
 <footer class="foot">
   <div class="wrap footin">
-    <div><b class="fbrand"><span class="mark sm"><svg><use href="#i-plane"/></svg></span><span data-t="footBrand">Cambodia Jobs &amp; Internships</span></b><p class="muted" data-t="foot">Listings come from Jobify, BongThom, CamHR and JobNet. "View" opens the original posting on that site, where you apply.</p></div>
+    <div><b class="fbrand"><span class="mark sm"><svg><use href="#i-plane"/></svg></span><span data-t="footBrand">Cambodia Jobs &amp; Internships</span></b><p class="muted" data-t="foot">Listings come from Cambodia's leading job boards. "View" opens the original posting on that site, where you apply.</p></div>
     <div class="muted small"><span data-t="privacy">We store only your name, email and saved listings.</span> <button class="link" id="delAcc" hidden data-t="delete">Delete my account</button></div>
   </div>
 </footer>
