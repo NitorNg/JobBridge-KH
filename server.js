@@ -121,12 +121,14 @@ app.get('/api/internships', maybeAuth, (req, res) => {
     : sort === 'salary' ? 'COALESCE(i.salary_max, i.salary_min) IS NULL, COALESCE(i.salary_max, i.salary_min) DESC, i.posted_at DESC, i.id DESC'
     : "CASE i.kind WHEN 'internship' THEN 0 ELSE 1 END, i.posted_at DESC, i.id DESC";
   const from = `FROM internships i LEFT JOIN saved s ON s.internship_id=i.id AND s.user_id=@uid WHERE ${w.join(' AND ')}`;
-  const page = Math.max(0, Math.min(200, parseInt(req.query.page, 10) || 0));
+  const showAll = req.query.all === '1';
+  const page = showAll ? 0 : Math.max(0, Math.min(200, parseInt(req.query.page, 10) || 0));
   const total = db.prepare(`SELECT COUNT(*) n ${from}`).get(p).n;
+  const limitSql = showAll ? 'LIMIT 5000' : `LIMIT ${PAGE} OFFSET ${page * PAGE}`;
   const rows = db.prepare(`SELECT i.id,i.title,i.company,i.field,i.location,i.paid,i.source,i.description,i.posted_at,i.deadline,i.active,i.kind,
     i.salary_text,i.salary_min,i.salary_max,i.schedule,i.level,i.lang,
-    s.user_id IS NOT NULL AS saved ${from} ORDER BY ${order} LIMIT ${PAGE} OFFSET ${page * PAGE}`).all(p);
-  res.json({ total, page, pageSize: PAGE, rows });   // the original URL is never exposed; users go through /go/:id
+    s.user_id IS NOT NULL AS saved ${from} ORDER BY ${order} ${limitSql}`).all(p);
+  res.json({ total, page, pageSize: showAll ? Math.max(total, PAGE) : PAGE, rows });   // the original URL is never exposed; users go through /go/:id
 });
 app.post('/api/saved/:id', auth, (req, res) => {
   try { db.prepare('INSERT OR IGNORE INTO saved VALUES(?,?)').run(req.uid, +req.params.id); res.json({ ok: true }); }
@@ -152,6 +154,20 @@ app.get('/api/admin/stats', (req, res) => {
     new_users_7d: n("SELECT COUNT(*) n FROM users WHERE created_at >= datetime('now','-7 days')"),
     active_users_7d: n("SELECT COUNT(*) n FROM users WHERE last_login >= datetime('now','-7 days')"),
     listings: n('SELECT COUNT(*) n FROM internships'), outbound_clicks: n('SELECT COUNT(*) n FROM clicks') });
+});
+
+const refreshLimit = rate({ windowMs: 5 * 60 * 1000, max: 20, standardHeaders: true });
+const REFRESH_COOLDOWN_MS = 45 * 1000;   // polite guard so rapid browser reloads don't spam job boards
+app.get('/api/refresh-status', (_q, res) => res.json(scraper.getStatus()));
+app.post('/api/refresh', refreshLimit, (_q, res) => {
+  const st = scraper.getStatus();
+  if (process.env.SCRAPE_ENABLED === 'false') return res.json({ ...st, started: false, skipped: true });
+  if (st.running) return res.json({ ...st, started: false, alreadyRunning: true });
+  if (st.lastFinishedAt && Date.now() - st.lastFinishedAt < REFRESH_COOLDOWN_MS) {
+    return res.json({ ...st, started: false, fresh: true });
+  }
+  scraper.runAll().catch(() => {});
+  res.json({ ...scraper.getStatus(), started: true });
 });
 
 const adminOk = req => { const k = String(req.get('x-admin-key') || ''), a = process.env.ADMIN_KEY || '';

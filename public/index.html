@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cambodia Jobs &amp; Internships</title>
+<title>JobBridge KH</title>
 <link rel="icon" href="img/plane.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -28,13 +28,14 @@
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
   <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
   <div class="wrap navin">
     <a class="brand" href="/">
       <span class="mark"><svg><use href="#i-plane"/></svg></span>
-      <span class="bname"><b data-t="brand">Cambodia Jobs</b><small data-t="brandSub">&amp; Internships</small></span>
+      <span class="bname"><b data-t="brand">JobBridge KH</b><small data-t="brandSub">Jobs &amp; Internships</small></span>
     </a>
     <nav class="links" aria-label="Main">
       <button class="nl on" data-kind="" data-t="navAll">All listings</button>
@@ -57,10 +58,10 @@
   <div class="wrap heroin">
     <div class="htext">
       <span class="pill" data-t="pill">One search across Cambodia's top job sites</span>
-      <h1 data-t="title">Find your next internship in Cambodia</h1>
+      <h1 data-t="title">Find your jobs and internships</h1>
       <p class="script" data-t="script">Search. Save. Launch.</p>
       <p class="lead" data-t="sub">Jobs and internships from Cambodia's top job sites in one place, refreshed every 6 hours.</p>
-      <a class="btn paper" id="heroCta" href="#results"><span data-t="heroCta">Browse internships</span><svg><use href="#i-plane"/></svg></a>
+      <a class="btn paper" id="heroCta" href="#listings"><span data-t="heroCta">Browse Jobs</span><svg><use href="#i-plane"/></svg></a>
     </div>
     <div class="hart" aria-hidden="true">
       <img class="art" src="img/hero-art.svg" alt="" width="600" height="470">
@@ -71,71 +72,6 @@
 </section>
 
 <main class="wrap">
-  <section class="search" aria-label="Search">
-    <div class="tabs" role="group" aria-label="Type">
-      <button type="button" class="nl tab on" data-kind=""><svg><use href="#i-grid"/></svg><span data-t="navAll">All listings</span></button>
-      <button type="button" class="nl tab" data-kind="internship"><svg><use href="#i-cap"/></svg><span data-t="navIntern">Internships</span></button>
-      <button type="button" class="nl tab" data-kind="job"><svg><use href="#i-case"/></svg><span data-t="navJobs">Jobs</span></button>
-    </div>
-    <form class="srow" id="sform" role="search" autocomplete="off">
-      <label class="fld fq"><span class="flab" data-t="lWhat">Keyword</span>
-        <span class="qbox"><svg><use href="#i-search"/></svg><input type="search" id="q" name="jobsearch" data-tp="ph" placeholder="Job title, company or skill" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></span></label>
-      <label class="fld"><span class="flab" data-t="lField">Field</span>
-        <select id="field"><option value="" data-t="fieldAll">All fields</option></select></label>
-      <label class="fld"><span class="flab" data-t="lLoc">Location</span>
-        <select id="loc"><option value="" data-t="locAll">All locations</option></select></label>
-      <label class="fld"><span class="flab" data-t="lPay">Pay</span>
-        <select id="pay"><option value="" data-t="payAll">Any pay</option><option value="paid" data-t="payPaid">Paid only</option><option value="unpaid" data-t="payUnpaid">Unpaid</option></select></label>
-      <select id="kind" class="vh" tabindex="-1" aria-hidden="true"><option value="" data-t="kindAll">All types</option><option value="internship" data-t="kindIntern">Internships only</option><option value="job" data-t="kindJob">Jobs only</option></select>
-      <button class="btn solid go" id="go" type="submit"><svg><use href="#i-search"/></svg><span data-t="go">Search</span></button>
-    </form>
-    <div class="xbar">
-      <button type="button" class="xbtn" id="moreFiltersBtn" aria-expanded="false" aria-controls="xpanel">
-        <svg><use href="#i-filter"/></svg><span data-t="moreFilters">More filters</span><i id="xCount" class="xcount" hidden>0</i>
-      </button>
-      <div class="af-pills" id="activeFilters" aria-label="Active filters"></div>
-    </div>
-    <div class="xpanel" id="xpanel" hidden>
-      <label class="fld"><span class="flab" data-t="lLevel">Experience level</span>
-        <select id="level">
-          <option value="" data-t="lvlAll">All levels</option>
-          <option value="entry" data-t="lvlEntry">Entry &amp; Fresh Grad</option>
-          <option value="mid" data-t="lvlMid">Mid-level</option>
-          <option value="senior" data-t="lvlSenior">Senior &amp; Manager</option>
-        </select></label>
-      <label class="fld"><span class="flab" data-t="lSched">Schedule</span>
-        <select id="schedule">
-          <option value="" data-t="schedAll">Any schedule</option>
-          <option value="full-time" data-t="schedFull">Full-time</option>
-          <option value="part-time" data-t="schedPart">Part-time</option>
-          <option value="contract" data-t="schedContract">Contract / Freelance</option>
-        </select></label>
-      <label class="fld"><span class="flab" data-t="lMinPay">Minimum salary</span>
-        <select id="minPay">
-          <option value="" data-t="minPayAll">Any salary</option>
-          <option value="150">$150+/mo</option>
-          <option value="300">$300+/mo</option>
-          <option value="500">$500+/mo</option>
-          <option value="1000">$1,000+/mo</option>
-        </select></label>
-      <label class="fld"><span class="flab" data-t="lWithin">Posted</span>
-        <select id="within">
-          <option value="" data-t="withinAll">Any time</option>
-          <option value="1" data-t="within1">Last 24 hours</option>
-          <option value="7" data-t="within7">Last 7 days</option>
-          <option value="30" data-t="within30">Last 30 days</option>
-        </select></label>
-      <label class="fld"><span class="flab" data-t="lLang">Listing language</span>
-        <select id="postLang">
-          <option value="" data-t="langAll">Any language</option>
-          <option value="en" data-t="langEn">English</option>
-          <option value="km" data-t="langKm">Khmer (ខ្មែរ)</option>
-          <option value="zh" data-t="langZh">Chinese (中文)</option>
-        </select></label>
-      <label class="tog xtog"><input type="checkbox" id="hasDeadline"><span data-t="hasDeadline">Open deadline only</span></label>
-    </div>
-  </section>
-
   <section class="perks" aria-label="Why use it">
     <div class="perk"><span class="tile"><svg><use href="#i-layers"/></svg></span><div><b data-t="f1t">All sites, one search</b><p data-t="f1d">Cambodia's top job boards together in one feed.</p></div></div>
     <div class="perk"><span class="tile"><svg><use href="#i-refresh"/></svg></span><div><b data-t="f2t">Always fresh</b><p data-t="f2d">Listings refresh every 6 hours.</p></div></div>
@@ -145,21 +81,89 @@
 
   <div class="banner" id="banner" hidden data-t="demo">Demo mode: the server isn't running, so you're seeing sample listings and saves stay in this browser. Run npm start and open http://localhost:3000 for real data and accounts.</div>
 
-  <section class="listings" aria-label="Listings">
+  <section class="listings" id="listings" aria-label="Listings">
     <div class="bar" id="results">
       <div class="btitle"><span class="eyebrow" data-t="latest">Latest listings</span><h2 id="count"></h2><span id="countSub" class="muted"></span></div>
-      <span class="outs"><a id="lnk" class="outlink" target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?location=Cambodia"><span data-t="lnk">Search on LinkedIn</span><svg><use href="#i-out"/></svg></a><a id="k24" class="outlink" target="_blank" rel="noopener" href="https://www.khmer24.com/en/jobs"><span data-t="k24">Search on Khmer24</span><svg><use href="#i-out"/></svg></a></span>
+      <button type="button" class="refbtn" id="refreshBtn"><svg><use href="#i-refresh"/></svg><span id="refreshTxt" data-t="refreshNow">Refresh listings</span></button>
     </div>
+
+    <div class="search" aria-label="Search and filter listings">
+      <div class="search-top">
+        <div class="tabs" role="group" aria-label="Type">
+          <button type="button" class="nl tab on" data-kind=""><svg><use href="#i-grid"/></svg><span data-t="navAll">All listings</span></button>
+          <button type="button" class="nl tab" data-kind="internship"><svg><use href="#i-cap"/></svg><span data-t="navIntern">Internships</span></button>
+          <button type="button" class="nl tab" data-kind="job"><svg><use href="#i-case"/></svg><span data-t="navJobs">Jobs</span></button>
+        </div>
+        <div class="search-actions">
+          <button type="button" class="xbtn" id="moreFiltersBtn" aria-expanded="false" aria-controls="xpanel">
+            <svg><use href="#i-filter"/></svg><span data-t="moreFilters">More filters</span><i id="xCount" class="xcount" hidden>0</i><svg class="xchev"><use href="#i-chev"/></svg>
+          </button>
+          <button class="link clear-wrap" id="clear" type="button" data-t="clear">Clear filters</button>
+        </div>
+      </div>
+      <form class="srow" id="sform" role="search" autocomplete="off">
+        <label class="fld fq"><span class="flab" data-t="lWhat">Keyword</span>
+          <span class="qbox"><svg><use href="#i-search"/></svg><input type="search" id="q" name="jobsearch" data-tp="ph" placeholder="Job title, company or skill" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></span></label>
+        <label class="fld"><span class="flab" data-t="lField">Field</span>
+          <select id="field"><option value="" data-t="fieldAll">All fields</option></select></label>
+        <label class="fld"><span class="flab" data-t="lLoc">Location</span>
+          <select id="loc"><option value="" data-t="locAll">All locations</option></select></label>
+        <label class="fld"><span class="flab" data-t="lPay">Pay</span>
+          <select id="pay"><option value="" data-t="payAll">Any pay</option><option value="paid" data-t="payPaid">Paid only</option><option value="unpaid" data-t="payUnpaid">Unpaid</option></select></label>
+        <select id="kind" class="vh" tabindex="-1" aria-hidden="true"><option value="" data-t="kindAll">All types</option><option value="internship" data-t="kindIntern">Internships only</option><option value="job" data-t="kindJob">Jobs only</option></select>
+        <button class="btn solid go" id="go" type="submit"><svg><use href="#i-search"/></svg><span data-t="go">Search</span></button>
+      </form>
+      <div class="xpanel" id="xpanel" hidden>
+        <label class="fld"><span class="flab" data-t="lLevel">Experience level</span>
+          <select id="level">
+            <option value="" data-t="lvlAll">All levels</option>
+            <option value="entry" data-t="lvlEntry">Entry &amp; Fresh Grad</option>
+            <option value="mid" data-t="lvlMid">Mid-level</option>
+            <option value="senior" data-t="lvlSenior">Senior &amp; Manager</option>
+          </select></label>
+        <label class="fld"><span class="flab" data-t="lSched">Schedule</span>
+          <select id="schedule">
+            <option value="" data-t="schedAll">Any schedule</option>
+            <option value="full-time" data-t="schedFull">Full-time</option>
+            <option value="part-time" data-t="schedPart">Part-time</option>
+            <option value="contract" data-t="schedContract">Contract / Freelance</option>
+          </select></label>
+        <label class="fld"><span class="flab" data-t="lMinPay">Minimum salary</span>
+          <select id="minPay">
+            <option value="" data-t="minPayAll">Any salary</option>
+            <option value="150">$150+/mo</option>
+            <option value="300">$300+/mo</option>
+            <option value="500">$500+/mo</option>
+            <option value="1000">$1,000+/mo</option>
+          </select></label>
+        <label class="fld"><span class="flab" data-t="lWithin">Posted</span>
+          <select id="within">
+            <option value="" data-t="withinAll">Any time</option>
+            <option value="1" data-t="within1">Last 24 hours</option>
+            <option value="7" data-t="within7">Last 7 days</option>
+            <option value="30" data-t="within30">Last 30 days</option>
+          </select></label>
+        <label class="fld"><span class="flab" data-t="lLang">Listing language</span>
+          <select id="postLang">
+            <option value="" data-t="langAll">Any language</option>
+            <option value="en" data-t="langEn">English</option>
+            <option value="km" data-t="langKm">Khmer (ខ្មែរ)</option>
+            <option value="zh" data-t="langZh">Chinese (中文)</option>
+          </select></label>
+        <label class="tog xtog"><input type="checkbox" id="hasDeadline"><span data-t="hasDeadline">Open deadline only</span></label>
+      </div>
+      <div class="af-pills" id="activeFilters" aria-label="Active filters"></div>
+    </div>
+
     <div class="frow">
       <div class="chips" id="chips" role="group" aria-label="Source"></div>
       <div class="opts">
         <select id="sort" aria-label="Sort"><option value="new" data-t="sortNew">Newest</option><option value="deadline" data-t="sortDeadline">Deadline soon</option><option value="salary" data-t="sortSalary">Highest salary</option></select>
         <label class="tog"><input type="checkbox" id="onlySaved"><span data-t="savedOnly">Saved only</span></label>
-        <button class="link clear-wrap" id="clear" type="button" data-t="clear">Clear filters</button>
       </div>
     </div>
     <div id="list" class="grid" aria-live="polite"></div>
-    <div class="more"><button id="more" class="btn ghost" hidden data-t="more">Show more</button></div>
+    <div class="more"><button id="more" class="btn ghost" hidden data-t="more">Show more</button><button id="showAll" class="btn ghost" hidden data-t="showAll">Show all</button><button id="showLess" class="btn ghost" hidden data-t="showLess">Show less</button></div>
   </section>
 
   <section class="how" aria-labelledby="howTitle">
@@ -188,7 +192,7 @@
 
 <footer class="foot">
   <div class="wrap footin">
-    <div><b class="fbrand"><span class="mark sm"><svg><use href="#i-plane"/></svg></span><span data-t="footBrand">Cambodia Jobs &amp; Internships</span></b><p class="muted" data-t="foot">Listings come from Cambodia's leading job boards. "View" opens the original posting on that site, where you apply.</p></div>
+    <div><b class="fbrand"><span class="mark sm"><svg><use href="#i-plane"/></svg></span><span data-t="footBrand">JobBridge KH</span></b><p class="muted" data-t="foot">Listings come from Cambodia's leading job boards. "View" opens the original posting on that site, where you apply.</p></div>
     <div class="muted small"><span data-t="privacy">We store only your name, email and saved listings.</span> <button class="link" id="delAcc" hidden data-t="delete">Delete my account</button></div>
   </div>
 </footer>
@@ -218,6 +222,6 @@
 </dialog>
 
 <div id="toast" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

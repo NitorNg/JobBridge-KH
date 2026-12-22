@@ -4,7 +4,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 // ---------- English / Khmer text ----------
 const TX = {
   en: {
-    script: 'Search. Save. Launch.', heroCta: 'Browse internships', hcNew: 'New',
+    script: 'Search. Save. Launch.', heroCta: 'Browse Jobs', hcNew: 'New',
     lWhat: 'Keyword', lField: 'Field', lLoc: 'Location', lPay: 'Pay',
     moreFilters: 'More filters', lLevel: 'Experience level', lSched: 'Schedule', lMinPay: 'Minimum salary', lWithin: 'Posted', lLang: 'Listing language',
     lvlAll: 'All levels', lvlEntry: 'Entry & Fresh Grad', lvlMid: 'Mid-level', lvlSenior: 'Senior & Manager',
@@ -14,7 +14,10 @@ const TX = {
     minPayAll: 'Any salary', withinAll: 'Any time', within1: 'Last 24 hours', within7: 'Last 7 days', within30: 'Last 30 days',
     langAll: 'Any language', langEn: 'English', langKm: 'Khmer (ខ្មែរ)', langZh: 'Chinese (中文)',
     hasDeadline: 'Open deadline only', sortSalary: 'Highest salary',
-    f1t: 'All sites, one search', f1d: 'Jobify, BongThom, CamHR, JobNet, CamboJob, Khmer Online, MyWorld and HRINC together.',
+    refreshNow: 'Refresh listings',
+    refreshing: (d, tot) => tot ? `Refreshing sites (${d}/${tot})…` : 'Refreshing listings…',
+    upToDate: 'Updated just now',
+    f1t: 'All sites, one search', f1d: 'CamHR, BongThom, CamboJob, Khmer Online...',
     f2t: 'Always fresh', f2d: 'Listings refresh every 6 hours.',
     f3t: 'Apply at the source', f3d: 'Each listing opens the original post.',
     f4t: 'Save for later', f4d: 'Keep a shortlist with a free account.',
@@ -22,14 +25,14 @@ const TX = {
     h1t: 'Search', h1d: 'Type a role, skill or company.', h2t: 'Filter', h2d: 'Pick a field, location, level and pay.',
     h3t: 'Save', h3d: 'Tap the heart on the ones you like.', h4t: 'Apply', h4d: 'Open the original post and apply there.',
     stFresh: 'between updates', bandT: 'Made for students and fresh graduates in Cambodia.',
-    brand: 'Cambodia Jobs', brandSub: '& Internships', footBrand: 'Cambodia Jobs & Internships',
+    brand: 'JobBridge KH', brandSub: 'Jobs & Internships', footBrand: 'JobBridge KH',
     navAll: 'All listings', navIntern: 'Internships', navJobs: 'Jobs', navSaved: 'Saved',
     signup: 'Sign up', login: 'Log in', logout: 'Log out',
     pill: "One search across Cambodia's top job sites",
     pillWith: names => `One search across ${names}`,
-    f1dWith: names => `${names} together.`,
-    footWith: names => `Listings come from ${names}, with links to Khmer24 and LinkedIn search. "View" opens the original posting on that site, where you apply.`,
-    k24: 'Search on Khmer24', lnk: 'Search on LinkedIn', title: 'Find your next internship in Cambodia',
+    f1dWith: names => names,
+    footWith: names => `Listings come from ${names}. "View" opens the original posting on that site, where you apply.`,
+    title: 'Find your jobs and internships',
     sub: "Jobs and internships from Cambodia's top job sites in one place, refreshed every 6 hours.",
     stTotal: 'open listings', stIntern: 'internships', stSources: 'job sites',
     ph: 'Job title, company or skill', kindAll: 'All types', kindIntern: 'Internships only', kindJob: 'Jobs only',
@@ -39,10 +42,10 @@ const TX = {
     demo: "Demo mode: the server isn't running, so you're seeing sample listings and saves stay in this browser. Run npm start and open http://localhost:3000 for real data and accounts.",
     found: n => `${n.toLocaleString()} listing${n === 1 ? '' : 's'}`, forQ: q => `for “${q}”`,
     none: 'No listings match your search', noneTip: 'Try fewer words, check the spelling, or clear the filters.',
-    more: 'Show more', intern: 'Internship', job: 'Job', paid: 'Paid', view: 'View on', save: 'Save', saved: 'Saved',
+    more: 'Show more', showAll: 'Show all', showAllCount: n => `Show all (${n.toLocaleString()})`, showLess: 'Show less', loading: 'Loading…', intern: 'Internship', job: 'Job', paid: 'Paid', view: 'View on', save: 'Save', saved: 'Saved',
     daysLeft: n => n === 0 ? 'Closes today' : `${n} day${n === 1 ? '' : 's'} left`, closed: 'Closed', gone: 'No longer listed',
     today: 'Posted today', ago: n => n === 1 ? 'Posted yesterday' : `Posted ${n} days ago`,
-    foot: 'Listings come from Cambodia’s leading job boards, with links to Khmer24 and LinkedIn search. "View" opens the original posting on that site, where you apply.',
+    foot: 'Listings come from Cambodia’s leading job boards. "View" opens the original posting on that site, where you apply.',
     privacy: 'We store only your name, email and saved listings.', delete: 'Delete my account',
     phName: 'Your name', phEmail: 'Email', phPass: 'Password (8+ characters)',
     dlgNote: 'We store only your name and email. Passwords are hashed and never readable.', cancel: 'Cancel',
@@ -52,7 +55,7 @@ const TX = {
     needServer: 'Accounts need the server: run npm start and open http://localhost:3000'
   },
   km: {
-    script: 'ស្វែងរក។ រក្សាទុក។ ចាប់ផ្តើម។', heroCta: 'មើលកម្មសិក្សា', hcNew: 'ថ្មី',
+    script: 'ស្វែងរក។ រក្សាទុក។ ចាប់ផ្តើម។', heroCta: 'មើលការងារ', hcNew: 'ថ្មី',
     lWhat: 'ពាក្យគន្លឹះ', lField: 'ផ្នែក', lLoc: 'ទីតាំង', lPay: 'ប្រាក់ខែ',
     moreFilters: 'តម្រងបន្ថែម', lLevel: 'កម្រិតបទពិសោធន៍', lSched: 'ម៉ោងការងារ', lMinPay: 'ប្រាក់ខែអប្បបរមា', lWithin: 'ថ្ងៃប្រកាស', lLang: 'ភាសាប្រកាស',
     lvlAll: 'គ្រប់កម្រិត', lvlEntry: 'ចាប់ផ្តើម / ទើបបញ្ចប់ការសិក្សា', lvlMid: 'កម្រិតមធ្យម', lvlSenior: 'កម្រិតខ្ពស់ / អ្នកគ្រប់គ្រង',
@@ -62,6 +65,9 @@ const TX = {
     minPayAll: 'គ្រប់ប្រាក់ខែ', withinAll: 'គ្រប់ពេលវេលា', within1: '២៤ ម៉ោងចុងក្រោយ', within7: '៧ ថ្ងៃចុងក្រោយ', within30: '៣០ ថ្ងៃចុងក្រោយ',
     langAll: 'គ្រប់ភាសា', langEn: 'អង់គ្លេស (English)', langKm: 'ខ្មែរ', langZh: 'ចិន (中文)',
     hasDeadline: 'តែការប្រកាសនៅបើកកាលបរិច្ឆេទ', sortSalary: 'ប្រាក់ខែខ្ពស់បំផុត',
+    refreshNow: 'ធ្វើបច្ចុប្បន្នភាព',
+    refreshing: (d, tot) => tot ? `កំពុងធ្វើបច្ចុប្បន្នភាព (${d}/${tot})…` : 'កំពុងធ្វើបច្ចុប្បន្នភាព…',
+    upToDate: 'ទើបធ្វើបច្ចុប្បន្នភាព',
     f1t: 'គេហទំព័រទាំងអស់ ស្វែងរកតែម្តង', f1d: 'ប្រមូលផ្តុំគេហទំព័រការងារល្បីៗនៅកម្ពុជានៅកន្លែងតែមួយ។',
     f2t: 'ថ្មីជានិច្ច', f2d: 'ធ្វើបច្ចុប្បន្នភាពរៀងរាល់ ៦ ម៉ោង។',
     f3t: 'ដាក់ពាក្យនៅគេហទំព័រដើម', f3d: 'ការប្រកាសនីមួយៗបើកទៅការប្រកាសដើម។',
@@ -70,14 +76,14 @@ const TX = {
     h1t: 'ស្វែងរក', h1d: 'វាយមុខតំណែង ជំនាញ ឬក្រុមហ៊ុន។', h2t: 'តម្រង', h2d: 'ជ្រើសរើសផ្នែក ទីតាំង កម្រិត និងប្រាក់ខែ។',
     h3t: 'រក្សាទុក', h3d: 'ចុចរូបបេះដូងលើការប្រកាសដែលអ្នកចូលចិត្ត។', h4t: 'ដាក់ពាក្យ', h4d: 'បើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។',
     stFresh: 'រវាងការធ្វើបច្ចុប្បន្នភាព', bandT: 'បង្កើតឡើងសម្រាប់និស្សិត និងអ្នកទើបបញ្ចប់ការសិក្សានៅកម្ពុជា។',
-    brand: 'ការងារកម្ពុជា', brandSub: 'និងកម្មសិក្សា', footBrand: 'ការងារ និងកម្មសិក្សាកម្ពុជា',
+    brand: 'JobBridge KH', brandSub: 'ការងារ និងកម្មសិក្សា', footBrand: 'JobBridge KH',
     navAll: 'ទាំងអស់', navIntern: 'កម្មសិក្សា', navJobs: 'ការងារ', navSaved: 'បានរក្សាទុក',
     signup: 'ចុះឈ្មោះ', login: 'ចូលគណនី', logout: 'ចាកចេញ',
     pill: 'ស្វែងរកតែម្តង ពីគេហទំព័រការងារល្បីៗនៅកម្ពុជា',
     pillWith: names => `ស្វែងរកតែម្តង ពី ${names}`,
-    f1dWith: names => `${names} នៅកន្លែងតែមួយ។`,
-    footWith: names => `ការប្រកាសទាំងនេះមកពី ${names} ព្រមទាំងតំណទៅការស្វែងរកនៅ Khmer24 និង LinkedIn។ ចុច “មើលនៅ” ដើម្បីបើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។`,
-    k24: 'ស្វែងរកនៅ Khmer24', lnk: 'ស្វែងរកនៅ LinkedIn', title: 'ស្វែងរកកម្មសិក្សាបន្ទាប់របស់អ្នក នៅកម្ពុជា',
+    f1dWith: names => names,
+    footWith: names => `ការប្រកាសទាំងនេះមកពី ${names}។ ចុច “មើលនៅ” ដើម្បីបើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។`,
+    title: 'ស្វែងរកការងារ និងកម្មសិក្សារបស់អ្នក',
     sub: 'ការងារ និងកម្មសិក្សាពីគេហទំព័រការងារល្បីៗនៅកម្ពុជា នៅកន្លែងតែមួយ ធ្វើបច្ចុប្បន្នភាពរៀងរាល់ ៦ ម៉ោង។',
     stTotal: 'ការប្រកាសកំពុងបើក', stIntern: 'កម្មសិក្សា', stSources: 'គេហទំព័រការងារ',
     ph: 'មុខតំណែង ក្រុមហ៊ុន ឬជំនាញ', kindAll: 'គ្រប់ប្រភេទ', kindIntern: 'តែកម្មសិក្សា', kindJob: 'តែការងារ',
@@ -87,10 +93,10 @@ const TX = {
     demo: 'របៀបសាកល្បង៖ ម៉ាស៊ីនមេមិនទាន់ដំណើរការ ដូច្នេះអ្នកកំពុងមើលទិន្នន័យគំរូ។ សូមដំណើរការ npm start ហើយបើក http://localhost:3000',
     found: n => `${n.toLocaleString()} ការប្រកាស`, forQ: q => `សម្រាប់ “${q}”`,
     none: 'រកមិនឃើញការប្រកាសដែលត្រូវនឹងការស្វែងរករបស់អ្នកទេ', noneTip: 'សាកល្បងប្រើពាក្យតិចជាងនេះ ពិនិត្យអក្ខរាវិរុទ្ធ ឬសម្អាតតម្រង។',
-    more: 'បង្ហាញបន្ថែម', intern: 'កម្មសិក្សា', job: 'ការងារ', paid: 'មានប្រាក់ខែ', view: 'មើលនៅ', save: 'រក្សាទុក', saved: 'បានរក្សាទុក',
+    more: 'បង្ហាញបន្ថែម', showAll: 'បង្ហាញទាំងអស់', showAllCount: n => `បង្ហាញទាំងអស់ (${n.toLocaleString()})`, showLess: 'បង្ហាញតិចវិញ', loading: 'កំពុងផ្ទុក…', intern: 'កម្មសិក្សា', job: 'ការងារ', paid: 'មានប្រាក់ខែ', view: 'មើលនៅ', save: 'រក្សាទុក', saved: 'បានរក្សាទុក',
     daysLeft: n => n === 0 ? 'ផុតកំណត់ថ្ងៃនេះ' : `នៅសល់ ${n} ថ្ងៃ`, closed: 'ផុតកំណត់', gone: 'លែងមានក្នុងបញ្ជី',
     today: 'ប្រកាសថ្ងៃនេះ', ago: n => n === 1 ? 'ប្រកាសម្សិលមិញ' : `ប្រកាស ${n} ថ្ងៃមុន`,
-    foot: 'ការប្រកាសទាំងនេះមកពីគេហទំព័រការងារល្បីៗនៅកម្ពុជា ព្រមទាំងតំណទៅការស្វែងរកនៅ Khmer24 និង LinkedIn។ ចុច “មើលនៅ” ដើម្បីបើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។',
+    foot: 'ការប្រកាសទាំងនេះមកពីគេហទំព័រការងារល្បីៗនៅកម្ពុជា។ ចុច “មើលនៅ” ដើម្បីបើកការប្រកាសដើម ហើយដាក់ពាក្យនៅទីនោះ។',
     privacy: 'យើងរក្សាទុកតែឈ្មោះ អ៊ីមែល និងការប្រកាសដែលអ្នកបានរក្សាទុកប៉ុណ្ណោះ។', delete: 'លុបគណនីរបស់ខ្ញុំ',
     phName: 'ឈ្មោះរបស់អ្នក', phEmail: 'អ៊ីមែល', phPass: 'ពាក្យសម្ងាត់ (៨ តួអក្សរឡើងទៅ)',
     dlgNote: 'យើងរក្សាទុកតែឈ្មោះ និងអ៊ីមែល។ ពាក្យសម្ងាត់ត្រូវបានការពារ ហើយគ្មាននរណាអានបានទេ។', cancel: 'បោះបង់',
@@ -111,15 +117,23 @@ function joinSourceNames(list) {
   return list.slice(0, -1).join(', ') + conj + list[list.length - 1];
 }
 
+function shortSourceNames(list, max = 4) {
+  if (!list.length) return '';
+  if (list.length <= max) return joinSourceNames(list);
+  return list.slice(0, max).join(', ') + '...';
+}
+
 function updateSourceCopy() {
   if (!filters || !filters.sources || !filters.sources.length) return;
-  const names = joinSourceNames(filters.sources.map(s => s.v));
+  const allList = filters.sources.map(s => s.v);
+  const shortNames = shortSourceNames(allList, 4);
+  const fullNames = joinSourceNames(allList);
   const pill = document.querySelector('[data-t="pill"]');
   const f1d = document.querySelector('[data-t="f1d"]');
   const foot = document.querySelector('[data-t="foot"]');
-  if (pill) pill.textContent = t('pillWith')(names);
-  if (f1d) f1d.textContent = t('f1dWith')(names);
-  if (foot) foot.textContent = t('footWith')(names);
+  if (pill) pill.textContent = t('pillWith')(shortNames);
+  if (f1d) f1d.textContent = t('f1dWith')(shortNames);
+  if (foot) foot.textContent = t('footWith')(fullNames);
 }
 
 // ---------- sample data, used only when the server isn't running (e.g. VS Code Live Server) ----------
@@ -140,7 +154,7 @@ const DEMO = [
   url: { Jobify: 'https://jobify.works/', BongThom: 'https://www.bongthom.com/', CamHR: 'https://www.camhr.com/', JobNet: 'https://www.jobnet.com.kh/', CamboJob: 'https://www.cambojob.com/', 'Khmer Online': 'https://www.khmeronlinejobs.com/', MyWorld: 'https://www.myworld-careers.com/', HRINC: 'https://www.hrincjobs.com/' }[source]
 }));
 
-let me = null, mode = 'login', demo = false, timer, seq = 0, page = 0, rows = [], total = 0, filters = null;
+let me = null, mode = 'login', demo = false, timer, seq = 0, page = 0, rows = [], total = 0, filters = null, showingAll = false;
 let localSaved = new Set(); try { localSaved = new Set(JSON.parse(localStorage.getItem('saved') || '[]')); } catch {}
 
 async function api(url, method = 'GET', body) {
@@ -157,6 +171,7 @@ function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add(
 // ---------- language ----------
 function applyLang() {
   document.documentElement.lang = lang;
+  document.title = 'JobBridge KH';
   document.body.classList.toggle('km', lang === 'km');
   document.querySelectorAll('[data-t]').forEach(el => { const v = TX[lang][el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
   document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
@@ -185,7 +200,7 @@ let selectedSources = new Set();
 const val = id => $(id) ? $(id).value.trim() : '';
 const words = s => s.toLowerCase().split(/\s+/).filter(Boolean);
 
-function demoQuery(pg) {
+function demoQuery(pg, all = false) {
   const w = words(val('q'));
   const minPayNum = parseInt(val('minPay'), 10) || 0;
   const withinDays = parseInt(val('within'), 10) || 0;
@@ -212,7 +227,8 @@ function demoQuery(pg) {
   if (val('sort') === 'deadline') r.sort((a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999'));
   else if (val('sort') === 'salary') r.sort((a, b) => ((b.salary_max ?? b.salary_min ?? -1) - (a.salary_max ?? a.salary_min ?? -1)) || b.posted_at.localeCompare(a.posted_at));
   else r.sort((a, b) => (a.kind === 'internship' ? 0 : 1) - (b.kind === 'internship' ? 0 : 1) || b.posted_at.localeCompare(a.posted_at));
-  return { total: r.length, rows: r.slice(pg * 24, pg * 24 + 24).map(x => ({ ...x, saved: localSaved.has(x.id) })) };
+  const slice = all ? r : r.slice(pg * 24, pg * 24 + 24);
+  return { total: r.length, rows: slice.map(x => ({ ...x, saved: localSaved.has(x.id) })) };
 }
 
 function renderActiveFilters() {
@@ -243,24 +259,64 @@ function renderActiveFilters() {
   }
 }
 
-async function load(reset = true) {
+async function fetchAllPagesFallback(baseParams, firstData, mySeq) {
+  const size = firstData.pageSize || 24;
+  const totalPages = Math.min(200, Math.ceil(firstData.total / size));
+  const seen = new Set(firstData.rows.map(r => r.id));
+  const allRows = [...firstData.rows];
+  for (let start = 1; start < totalPages; start += 6) {
+    if (mySeq !== seq) return null;
+    const batch = [];
+    for (let pg = start; pg < Math.min(totalPages, start + 6); pg++) {
+      const p = new URLSearchParams(baseParams);
+      p.delete('all');
+      p.set('page', pg);
+      batch.push(api('/api/internships?' + p));
+    }
+    const results = await Promise.all(batch);
+    for (const res of results) {
+      for (const row of (res.rows || [])) {
+        if (!seen.has(row.id)) { seen.add(row.id); allRows.push(row); }
+      }
+    }
+  }
+  return allRows;
+}
+
+async function load(reset = true, all = false) {
   renderActiveFilters();
   const my = ++seq;
-  if (reset) { page = 0; if (!rows.length) $('list').innerHTML = '<div class="skel"></div>'.repeat(6); }
+  showingAll = all ? true : (reset ? false : showingAll);
+  if (reset && !all) { page = 0; if (!rows.length) $('list').innerHTML = '<div class="skel"></div>'.repeat(6); }
+  if (all && $('showAll')) { $('showAll').disabled = true; $('showAll').textContent = t('loading'); }
   let data;
-  if (demo) data = demoQuery(page);
+  if (demo) data = demoQuery(page, all);
   else {
     const p = new URLSearchParams();
     FILTER_IDS.forEach(id => val(id) && p.set(id, val(id)));
     if (selectedSources.size) p.set('sources', [...selectedSources].join(','));
+    if (selectedSources.size === 1) p.set('source', [...selectedSources][0]);
     if ($('hasDeadline')?.checked) p.set('hasDeadline', '1');
     if ($('onlySaved').checked) p.set('saved', '1');
-    p.set('page', page);
-    try { data = await api('/api/internships?' + p); }
-    catch (e) { if (e.status === 0) return startDemo(); toast(e.message); return; }
+    if (all) p.set('all', '1');
+    else p.set('page', page);
+    try {
+      data = await api('/api/internships?' + p);
+      // Fallback if an older un-restarted server process ignored ?all=1 and returned only page 0
+      if (all && data.rows && data.rows.length < data.total) {
+        const full = await fetchAllPagesFallback(p, data, my);
+        if (!full) return;
+        data.rows = full;
+      }
+    }
+    catch (e) {
+      if ($('showAll')) $('showAll').disabled = false;
+      if (e.status === 0) return startDemo();
+      toast(e.message); return;
+    }
   }
   if (my !== seq) return;               // a newer search has started: ignore this older answer
-  rows = reset ? data.rows : rows.concat(data.rows);
+  rows = (reset || all) ? data.rows : rows.concat(data.rows);
   total = data.total;
   render();
 }
@@ -305,11 +361,14 @@ function render() {
   const q = val('q');
   $('count').textContent = t('found')(total);
   $('countSub').textContent = q ? t('forQ')(q) : '';
-  $('k24').href = 'https://www.khmer24.com/en/jobs' + (q ? '?q=' + encodeURIComponent(q) : '');
-  $('lnk').href = 'https://www.linkedin.com/jobs/search/?location=Cambodia' + (q ? '&keywords=' + encodeURIComponent(q) : '');
   $('list').innerHTML = rows.length ? rows.map(card).join('')
     : `<div class="empty"><b>${t('none')}</b>${t('noneTip')}</div>`;
-  $('more').hidden = rows.length >= total;
+  const hasMore = rows.length < total;
+  $('more').hidden = !hasMore;
+  $('showAll').hidden = !hasMore;
+  $('showAll').disabled = false;
+  $('showAll').textContent = t('showAllCount')(total);
+  if ($('showLess')) $('showLess').hidden = !(showingAll && rows.length > 24);
   // keep the top navigation in step with the filters
   document.querySelectorAll('.nl[data-kind]').forEach(b => b.classList.toggle('on', !$('onlySaved').checked && b.dataset.kind === val('kind')));
   $('navSaved').classList.toggle('on', $('onlySaved').checked);
@@ -346,8 +405,8 @@ const onScroll = () => $('nav').classList.toggle('solid', window.scrollY > 24);
 window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 $('heroCta').onclick = e => {
   e.preventDefault();
-  $('kind').value = 'internship'; $('onlySaved').checked = false; load();
-  $('results').scrollIntoView({ behavior: 'smooth' });
+  if ($('onlySaved').checked) { $('onlySaved').checked = false; load(); }
+  ($('listings') || $('results')).scrollIntoView({ behavior: 'smooth' });
 };
 $('moreFiltersBtn').onclick = () => {
   const panel = $('xpanel');
@@ -378,6 +437,8 @@ $('clear').onclick = () => {
   renderChips(); load();
 };
 $('more').onclick = () => { page++; load(false); };
+$('showAll').onclick = () => load(true, true);
+$('showLess').onclick = () => { load(true, false); $('results').scrollIntoView({ behavior: 'smooth' }); };
 document.querySelectorAll('.nl[data-kind]').forEach(b => b.onclick = () => { $('kind').value = b.dataset.kind; $('onlySaved').checked = false; load(); });
 $('navSaved').onclick = () => { $('onlySaved').checked = true; $('onlySaved').onchange(); };
 
@@ -429,7 +490,63 @@ $('delForm').onsubmit = async e => {
   catch (er) { $('delErr').textContent = er.message; }
 };
 
-// ---------- start ----------
+// ---------- start & live refresh on page load ----------
+let refreshPoll = null, refreshResetTimer = null;
+function setRefreshUi(state, done = 0, tot = 0) {
+  const btn = $('refreshBtn'), txtEl = $('refreshTxt');
+  if (!btn || !txtEl) return;
+  clearTimeout(refreshResetTimer);
+  btn.classList.toggle('spinning', state === 'running');
+  btn.classList.toggle('fresh', state === 'done');
+  btn.disabled = state === 'running';
+  if (state === 'running') txtEl.textContent = t('refreshing')(done, tot);
+  else if (state === 'done') {
+    txtEl.textContent = t('upToDate');
+    refreshResetTimer = setTimeout(() => { btn.classList.remove('fresh'); txtEl.textContent = t('refreshNow'); }, 5000);
+  } else txtEl.textContent = t('refreshNow');
+}
+
+async function reloadListingsInPlace() {
+  try {
+    showFilters(await api('/api/filters'));
+    await load(!showingAll, showingAll);
+    const d = await api('/api/internships?kind=internship');
+    heroRows = d.rows.length ? d.rows : (await api('/api/internships')).rows;
+    renderHero();
+  } catch {}
+}
+
+async function triggerLiveRefresh() {
+  if (demo) return;
+  try {
+    const st = await api('/api/refresh', 'POST');
+    if (st.fresh) { setRefreshUi('done'); return; }
+    if (!st.running && !st.started && !st.alreadyRunning) return;
+    setRefreshUi('running', st.done || 0, st.total || 0);
+    let lastDone = st.done || 0;
+    clearInterval(refreshPoll);
+    refreshPoll = setInterval(async () => {
+      try {
+        const cur = await api('/api/refresh-status');
+        if (cur.running) {
+          setRefreshUi('running', cur.done, cur.total);
+          if (cur.done > lastDone) { lastDone = cur.done; reloadListingsInPlace(); }
+        } else {
+          clearInterval(refreshPoll);
+          refreshPoll = null;
+          await reloadListingsInPlace();
+          setRefreshUi('done');
+        }
+      } catch {
+        clearInterval(refreshPoll);
+        refreshPoll = null;
+        setRefreshUi('idle');
+      }
+    }, 2000);
+  } catch {}
+}
+if ($('refreshBtn')) $('refreshBtn').onclick = () => triggerLiveRefresh();
+
 function fillSelect(id, vals) { const s = $(id), keep = s.value; while (s.options.length > 1) s.remove(1); vals.forEach(v => s.add(new Option(v, v))); s.value = vals.includes(keep) ? keep : ''; }
 function showFilters(f) {
   filters = f;
@@ -455,5 +572,6 @@ async function init() {
   renderUser(); load();
   api('/api/internships?kind=internship').then(d => d.rows.length ? d : api('/api/internships'))
     .then(d => { heroRows = d.rows; renderHero(); }).catch(() => {});
+  triggerLiveRefresh();
 }
 init();

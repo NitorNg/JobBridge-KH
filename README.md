@@ -1,4 +1,4 @@
-# Cambodia Internship Finder
+# JobBridge KH
 
 Node.js + Express + SQLite. Frontend is in `public/`.
 

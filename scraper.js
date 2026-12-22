@@ -3,7 +3,7 @@ const db = require('./db');
 const sources = require('./sources');
 const fmt = require('./formatter');
 
-const UA = `InternshipFinderBot/1.0 (student project; ${process.env.SCRAPER_CONTACT || 'no-contact-set'})`;
+const UA = `JobBridgeKHBot/1.0 (student project; ${process.env.SCRAPER_CONTACT || 'no-contact-set'})`;
 const DELAY = 2000;                       // pause between requests so we never hammer a website
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const FIELDS = [
@@ -76,9 +76,9 @@ function parseDeadline(rawDeadline) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function normalize(raw, src, pageUrl) {
+function normalize(raw, src, pageUrl, localStats = stats) {
   const rawTitle = txt(raw.title);
-  stats.titles.push(rawTitle);
+  localStats.titles.push(rawTitle);
   let url; try { url = new URL(raw.link, pageUrl).href; } catch { return null; }
 
   // Extract salary BEFORE cleanTitle strips inline salary from titles
@@ -120,34 +120,34 @@ function normalize(raw, src, pageUrl) {
   };
 }
 
-async function scrapeSource(src) {
+async function scrapeSource(src, localStats = stats) {
   if (src.type === 'static') return src.rows;
-  stats.titles = []; stats.first = null; stats.page = null;
+  localStats.titles = []; localStats.first = null; localStats.page = null;
   const out = [];
   for (const url of src.urls) {
     if (src.type === 'json') {
       const req = p => src.request ? src.request(p) : {};          // POST body / headers for page p, if the site needs them
       const first = await get(url, true, req(1));
-      stats.first = stats.first || first;
-      src.parse(first).forEach(x => out.push(normalize(x, src, url)));
+      localStats.first = localStats.first || first;
+      src.parse(first).forEach(x => out.push(normalize(x, src, url, localStats)));
       const last = src.lastPage ? Math.min(src.lastPage(first) || 1, src.maxPages || 10) : 1;   // follow pagination politely
       for (let p = 2; p <= last; p++) {
         await sleep(DELAY);
         const u = src.pageUrl ? src.pageUrl(url, p) : url;
-        src.parse(await get(u, true, req(p))).forEach(x => out.push(normalize(x, src, u)));
+        src.parse(await get(u, true, req(p))).forEach(x => out.push(normalize(x, src, u, localStats)));
       }
     }
     else if (src.parse) {                                         // html page with a custom reader (with optional pagination)
       const html = await get(url);
-      stats.page = stats.page || html;
+      localStats.page = localStats.page || html;
       const $first = cheerio.load(html);
-      src.parse($first, url).forEach(x => out.push(normalize(x, src, url)));
+      src.parse($first, url).forEach(x => out.push(normalize(x, src, url, localStats)));
       const last = src.lastPage ? Math.min(src.lastPage($first, html) || 1, src.maxPages || 6) : 1;
       for (let p = 2; p <= last; p++) {
         await sleep(DELAY);
         const u = src.pageUrl ? src.pageUrl(url, p) : url;
         const h = await get(u);
-        src.parse(cheerio.load(h), u).forEach(x => out.push(normalize(x, src, u)));
+        src.parse(cheerio.load(h), u).forEach(x => out.push(normalize(x, src, u, localStats)));
       }
     }
     else {
@@ -158,7 +158,7 @@ async function scrapeSource(src) {
           const sel = typeof spec === 'string' ? spec : spec.sel, node = $(el).find(sel).first();
           raw[k] = typeof spec === 'string' ? node.text() : node.attr(spec.attr);
         }
-        out.push(normalize(raw, src, url));
+        out.push(normalize(raw, src, url, localStats));
       });
     }
     await sleep(DELAY);
@@ -208,36 +208,60 @@ if (db.pragma('user_version', { simple: true }) < 1) {
   reformatAll();
 }
 
-let running = false;
+const lastDbSync = db.prepare("SELECT MAX(at) at FROM scrape_log WHERE status='ok'").get();
+const syncState = {
+  running: false,
+  done: 0,
+  total: 0,
+  startedAt: null,
+  lastFinishedAt: lastDbSync && lastDbSync.at ? Date.parse(lastDbSync.at.replace(' ', 'T') + 'Z') : 0
+};
+const getStatus = () => ({ ...syncState });
+
 // opts.skipIfFreshHours: skip a site that was refreshed successfully within that many hours (used at start-up,
 // so starting the server right after `npm run sync` doesn't ask every site for the same pages again)
 const recentOk = db.prepare("SELECT 1 FROM scrape_log WHERE source=? AND status='ok' AND at >= datetime('now', ?) LIMIT 1");
 async function runAll(opts = {}) {
-  if (running) return; running = true;
-  Object.keys(robots).forEach(k => delete robots[k]);
+  if (syncState.running) return getStatus();
   const enabled = sources.filter(s => s.enabled);
-  for (const s of enabled) {
-    if (opts.skipIfFreshHours && recentOk.get(s.name, `-${opts.skipIfFreshHours} hours`)) { console.log(`[scrape] ${s.name}: refreshed recently, skipped`); continue; }
-    const t0 = new Date().toISOString().replace('T', ' ').slice(0, 19);
-    try {
-      const rows = await scrapeSource(s);
-      if (rows.length) db.transaction(() => {
-        rows.forEach(r => up.run({
-          posted_at: null, salary_min: null, salary_max: null, salary_text: null, schedule: '', level: '', lang: 'en',
-          kind: fmt.detectKind(r.title, r.description), ...r, feed: s.name
-        }));
-        // listings that disappeared from this website are marked closed (a failed scrape never closes anything)
-        db.prepare('UPDATE internships SET active=0 WHERE feed=? AND last_seen < ?').run(s.name, t0);
-      })();
-      log(s.name, rows.length, rows.length ? 'ok' : 'no results: check selectors');
-    } catch (e) { log(s.name, 0, 'failed: ' + e.message); }
+  syncState.running = true;
+  syncState.done = 0;
+  syncState.total = enabled.length;
+  syncState.startedAt = Date.now();
+  try {
+    Object.keys(robots).forEach(k => delete robots[k]);
+    // Run independent domains concurrently while keeping the polite 2s per-site delay inside scrapeSource
+    await Promise.allSettled(enabled.map(async s => {
+      if (opts.skipIfFreshHours && recentOk.get(s.name, `-${opts.skipIfFreshHours} hours`)) {
+        console.log(`[scrape] ${s.name}: refreshed recently, skipped`);
+        syncState.done++;
+        return;
+      }
+      const t0 = new Date().toISOString().replace('T', ' ').slice(0, 19);
+      try {
+        const rows = await scrapeSource(s, { titles: [] });
+        if (rows.length) db.transaction(() => {
+          rows.forEach(r => up.run({
+            posted_at: null, salary_min: null, salary_max: null, salary_text: null, schedule: '', level: '', lang: 'en',
+            kind: fmt.detectKind(r.title, r.description), ...r, feed: s.name
+          }));
+          // listings that disappeared from this website are marked closed (a failed scrape never closes anything)
+          db.prepare('UPDATE internships SET active=0 WHERE feed=? AND last_seen < ?').run(s.name, t0);
+        })();
+        log(s.name, rows.length, rows.length ? 'ok' : 'no results: check selectors');
+      } catch (e) { log(s.name, 0, 'failed: ' + e.message); }
+      finally { syncState.done++; }
+    }));
+    if (enabled.length) db.prepare(`UPDATE internships SET active=0 WHERE feed NOT IN (${enabled.map(() => '?').join(',')})`).run(...enabled.map(s => s.name));
+    // housekeeping: delete listings closed for 30+ days, but never ones a user saved
+    db.prepare("DELETE FROM internships WHERE active=0 AND last_seen < datetime('now','-30 days') AND id NOT IN (SELECT internship_id FROM saved)").run();
+    syncState.lastFinishedAt = Date.now();
+  } finally {
+    syncState.running = false;
   }
-  if (enabled.length) db.prepare(`UPDATE internships SET active=0 WHERE feed NOT IN (${enabled.map(() => '?').join(',')})`).run(...enabled.map(s => s.name));
-  // housekeeping: delete listings closed for 30+ days, but never ones a user saved
-  db.prepare("DELETE FROM internships WHERE active=0 AND last_seen < datetime('now','-30 days') AND id NOT IN (SELECT internship_id FROM saved)").run();
-  running = false;
+  return getStatus();
 }
-module.exports = { runAll, scrapeSource, normalize, reformatAll };
+module.exports = { runAll, scrapeSource, normalize, reformatAll, getStatus };
 
 if (require.main === module) (async () => {
   if (process.argv.includes('--reformat')) {
